@@ -1,6 +1,7 @@
 // 시작 화면: 놀이터 배경, 가운데 코코, 제목, ▶ → 오프닝 영상 → 놀이 고르기
 import { h, art, roundButton } from '@공통/widgets/dom.js';
 import { playIntro, preloadIntro } from './intro.js';
+import { isInApp, openOutside } from '../openOutside.js';
 
 const GREETING = '코코의 숫자놀이터에 온 걸 환영해! 놀이를 골라 봐.';
 const GREETING_DELAY_MS = 800;
@@ -21,6 +22,11 @@ export const startScreen = {
   background: 'playground',
   render(root, app) {
     const begin = () => {
+      // 앱 안 브라우저(카카오톡 등)에서는 ▶가 폰의 기본 브라우저로 연다
+      if (isInApp()) {
+        openOutside(app.toast);
+        return;
+      }
       enterFullscreen();
       app.startSound();
       playIntro(() => {

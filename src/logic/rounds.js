@@ -3,9 +3,15 @@ import { shuffle, pickOne } from '@공통/games/logic.js';
 
 const range = (lo, hi) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
 
-/** 1. 내가 만든 수: 두 자리 8문제. 세 자리 수 만들기: 6문제 */
-export const numberRounds = () => range(1, 8).map(() => ({ length: 2 }));
-export const threeRounds = () => range(1, 6).map(() => ({ length: 3 }));
+/** 0 카드가 나오는 문제는 몇 개만, 첫 문제는 빼고 고른다 */
+function cardRounds(total, length, zeroCount, rnd) {
+  const zeroAt = new Set(shuffle(range(1, total - 1), rnd).slice(0, zeroCount));
+  return Array.from({ length: total }, (_, i) => ({ length, zero: zeroAt.has(i) }));
+}
+
+/** 1. 내가 만든 수: 두 자리 8문제(0은 2문제). 세 자리 수 만들기: 6문제(0은 1문제) */
+export const numberRounds = (rnd = Math.random) => cardRounds(8, 2, 2, rnd);
+export const threeRounds = (rnd = Math.random) => cardRounds(6, 3, 1, rnd);
 
 /** 손님 동물 (그림: characters/<key>.webp, <key>-sad.webp) */
 export const GUESTS = Object.freeze([

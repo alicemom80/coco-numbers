@@ -19,13 +19,12 @@ export function readNumber(n) {
     .join('');
 }
 
-/** 카드 5장 (같은 숫자가 있어도 된다). 맨 앞에 놓을 수 있는 카드가 하나는 있어야 한다 */
-export function drawCards(rnd = Math.random) {
-  const cards = Array.from({ length: CARD_COUNT }, () => Math.floor(rnd() * 10));
-  if (cards.some((c) => c > 0)) return cards;
+/** 카드 5장 (1~9, 같은 숫자가 있어도 된다). zero 면 그중 딱 한 장이 0 */
+export function drawCards(rnd = Math.random, { zero = false } = {}) {
+  const cards = Array.from({ length: CARD_COUNT }, () => 1 + Math.floor(rnd() * 9));
+  if (!zero) return cards;
   const spot = Math.floor(rnd() * CARD_COUNT);
-  const digit = 1 + Math.floor(rnd() * 9);
-  return cards.map((c, i) => (i === spot ? digit : c));
+  return cards.map((c, i) => (i === spot ? 0 : c));
 }
 
 /**

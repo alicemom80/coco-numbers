@@ -15,11 +15,10 @@ export const STICKERS = Object.freeze([
 ]);
 export const stickerOf = (key) => STICKERS.find((s) => s.key === key);
 
-/** 방 안에서 놓을 수 있는 범위 (방 너비·높이에 대한 비율, 스티커 가운데 기준) */
-export const ZONES = Object.freeze({
-  food: Object.freeze({ minX: 0.08, maxX: 0.47, minY: 0.2, maxY: 0.9 }),
-  toy: Object.freeze({ minX: 0.53, maxX: 0.92, minY: 0.2, maxY: 0.9 }),
-});
+/** 방(화면 전체)에서 놓을 수 있는 범위 (너비·높이에 대한 비율, 스티커 가운데 기준) */
+const ROOM = Object.freeze({ minX: 0.05, maxX: 0.95, minY: 0.08, maxY: 0.92 });
+/** 버튼 자리: 왼쪽 위(다시 듣기), 오른쪽 아래(뒤로 가기). 여기 놓으면 버튼 바로 아래·위로 비킨다 */
+const CORNER = Object.freeze({ x: 0.13, top: 0.22, bottom: 0.76 });
 
 /** 스티커 한 장: 못 모은 것부터, 다 모았으면 아무거나 또. 아직 놓지 않은 상태(x, y = null)로 준다 */
 export function grantSticker(items, rnd = Math.random) {
@@ -33,11 +32,15 @@ export function grantSticker(items, rnd = Math.random) {
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-/** 스티커를 놓는다. 자기 구역 밖이면 구역 안으로 맞춘다 */
+function roomSpot(x, y) {
+  const fx = clamp(x, ROOM.minX, ROOM.maxX);
+  const fy = clamp(y, ROOM.minY, ROOM.maxY);
+  if (fx < CORNER.x && fy < CORNER.top) return { x: fx, y: CORNER.top };
+  if (fx > 1 - CORNER.x && fy > CORNER.bottom) return { x: fx, y: CORNER.bottom };
+  return { x: fx, y: fy };
+}
+
+/** 스티커를 놓는다. 아이가 놓은 곳 그대로, 화면 밖과 버튼 자리만 피한다 */
 export function placeItem(items, id, x, y) {
-  return items.map((item) => {
-    if (item.id !== id) return item;
-    const zone = ZONES[stickerOf(item.key).zone];
-    return { ...item, x: clamp(x, zone.minX, zone.maxX), y: clamp(y, zone.minY, zone.maxY) };
-  });
+  return items.map((item) => (item.id === id ? { ...item, ...roomSpot(x, y) } : item));
 }

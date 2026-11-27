@@ -28,7 +28,7 @@ img { -webkit-user-drag: none; }
 .qdots i.on { background: var(--sun); }
 .starbtn { position: relative; width: 11cqh; height: 11cqh; flex: none; }
 .starbtn b { position: absolute; right: -0.6cqh; bottom: 0; min-width: 4.4cqh; height: 4.4cqh; border-radius: 2.2cqh; background: var(--coral); color: #fff; font-weight: 400; font-size: calc(3cqh * var(--ts, 1)); display: grid; place-items: center; border: 0.4cqh solid var(--ink); padding: 0 0.8cqh; }
-.toast { position: absolute; left: 50%; bottom: 6cqh; transform: translateX(-50%); z-index: 40; background: var(--ink); color: #fff; border-radius: 3cqh; padding: 1.4cqh 3cqh; font-size: calc(3.4cqh * var(--ts, 1)); }
+.toast { position: absolute; left: 50%; bottom: 6cqh; transform: translateX(-50%); width: max-content; max-width: 88%; text-align: center; word-break: keep-all; z-index: 40; background: var(--ink); color: #fff; border-radius: 3cqh; padding: 1.4cqh 3cqh; font-size: calc(3.4cqh * var(--ts, 1)); }
 .rbtn { width: 17cqh; height: 17cqh; filter: drop-shadow(0 0.9cqh 0 rgba(58, 42, 28, 0.25)); }
 
 /* 시작 */
@@ -66,6 +66,13 @@ img { -webkit-user-drag: none; }
 .room-sticker.drag { z-index: 8; filter: drop-shadow(0 2cqh 1cqh rgba(58, 42, 28, 0.35)); }
 .room-tray { position: absolute; left: 14cqh; right: 14cqh; bottom: 1.5cqh; min-height: 19cqh; display: flex; flex-wrap: wrap; justify-content: center; gap: 1cqh; padding: 1.5cqh; background: rgba(255, 255, 255, 0.88); border: 0.5cqh dashed var(--coral); border-radius: 4cqh; z-index: 3; }
 .room-tray .room-sticker { position: relative; transform: none; }
+/* 방은 화면 전체를 쓴다 (길쭉한 휴대폰에서도 양옆까지 놓을 수 있게) */
+.field.room { left: 0; width: 100%; transform: none; }
+/* 놓은 스티커는 쟁반 위에 보이게 */
+.room-items .room-sticker { z-index: 4; }
+.room-items .room-sticker.drag { z-index: 8; }
+.replaybtn.room-replay { top: 1.5cqh; z-index: 9; }
+.bubble.room-talk { left: 50%; top: 2cqh; bottom: auto; transform: translateX(-50%); width: max-content; max-width: 76%; }
 
 /* 부모님 메뉴 */
 .modal { position: absolute; inset: 0; z-index: 30; background: rgba(30, 42, 74, 0.55); display: grid; place-items: center; }

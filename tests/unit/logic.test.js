@@ -8,6 +8,7 @@ import { sixNineRounds, traceProgress } from '../../src/logic/sixnine.js';
 import { createFlies,stepFlies, minGap, FLY_BOX } from '../../src/logic/flies.js';
 import { STICKERS, grantSticker, placeItem } from '../../src/logic/collection.js';
 import { createProgressStore, sanitize } from '../../src/storage/progress.js';
+import { isInApp, outsideUrl } from '../../src/openOutside.js';
 
 /** 매번 같은 순서의 난수 */
 function seeded(seed = 1) {
@@ -32,14 +33,26 @@ describe('수 읽기', () => {
 });
 
 describe('내가 만든 수', () => {
-  test('카드 5장은 0~9이고 0이 아닌 카드가 하나 이상', () => {
+  test('카드 5장: 보통은 0 없이, 0 문제에는 0이 딱 한 장', () => {
     SEEDS.forEach((s) => {
-      const cards = drawCards(seeded(s));
-      expect(cards).toHaveLength(5);
-      expect(cards.every((c) => c >= 0 && c <= 9)).toBe(true);
-      expect(cards.some((c) => c > 0)).toBe(true);
+      const plain = drawCards(seeded(s));
+      expect(plain).toHaveLength(5);
+      expect(plain.every((c) => c >= 1 && c <= 9)).toBe(true);
+      const withZero = drawCards(seeded(s), { zero: true });
+      expect(withZero).toHaveLength(5);
+      expect(withZero.filter((c) => c === 0)).toHaveLength(1);
+      expect(withZero.every((c) => c >= 0 && c <= 9)).toBe(true);
     });
-    expect(drawCards(() => 0).some((c) => c > 0)).toBe(true);
+  });
+
+  test('0 문제는 두 자리 2개, 세 자리 1개이고 첫 문제에는 없다', () => {
+    SEEDS.forEach((s) => {
+      const two = numberRounds(seeded(s)).map((r) => r.zero);
+      const three = threeRounds(seeded(s)).map((r) => r.zero);
+      expect(two.filter(Boolean)).toHaveLength(2);
+      expect(three.filter(Boolean)).toHaveLength(1);
+      expect([two[0], three[0]]).toEqual([false, false]);
+    });
   });
 
   test('맨 앞에는 0을 놓을 수 없다', () => {
@@ -274,13 +287,18 @@ describe('보상 스티커', () => {
     expect(new Set(again.items.map((i) => i.id)).size).toBe(21);
   });
 
-  test('놓는 곳은 자기 구역 안으로 맞춘다', () => {
+  test('음식과 장난감 모두 원하는 곳에 놓인다', () => {
     const items = [{ id: 1, key: 'pizza', x: null, y: null }, { id: 2, key: 'ball', x: null, y: null }];
-    const food = placeItem(items, 1, 0.9, 0.5);
-    expect(food[0].x).toBeLessThanOrEqual(0.47);
-    expect(placeItem(items, 2, 0.1, 2)[1].x).toBeGreaterThanOrEqual(0.53);
-    expect(placeItem(items, 2, 0.1, 2)[1].y).toBeLessThanOrEqual(0.9);
+    expect(placeItem(items, 1, 0.9, 0.5)[0]).toMatchObject({ x: 0.9, y: 0.5 });
+    expect(placeItem(items, 2, 0.1, 0.3)[1]).toMatchObject({ x: 0.1, y: 0.3 });
     expect(items[0].x).toBeNull();
+  });
+
+  test('화면 밖과 버튼 자리(왼쪽 위·오른쪽 아래)는 피한다', () => {
+    const items = [{ id: 1, key: 'pizza', x: null, y: null }];
+    expect(placeItem(items, 1, -1, 2)[0]).toMatchObject({ x: 0.05, y: 0.92 });
+    expect(placeItem(items, 1, 0.02, 0.01)[0].y).toBeGreaterThanOrEqual(0.22);
+    expect(placeItem(items, 1, 0.98, 0.99)[0].y).toBeLessThanOrEqual(0.76);
   });
 });
 
@@ -301,5 +319,25 @@ describe('저장 기록', () => {
     expect(createProgressStore(memory('{{{')).load()).toEqual({ items: [], done: {} });
     expect(sanitize({ items: [{ id: 'x', key: 'nope' }, { id: 2, key: 'ball' }], done: 3 }))
       .toEqual({ items: [{ id: 2, key: 'ball', x: null, y: null }], done: {} });
+  });
+});
+
+describe('앱 안 브라우저에서 기본 브라우저로 열기', () => {
+  const KAKAO = 'Mozilla/5.0 (Linux; Android 14) KAKAOTALK 11.0';
+  const INSTA = 'Mozilla/5.0 (Linux; Android 14) Instagram 300.0';
+  const IPHONE_INSTA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Instagram 300.0';
+  const CHROME = 'Mozilla/5.0 (Linux; Android 14) Chrome/130.0 Mobile Safari/537.36';
+  const page = { href: 'https://example.test/app/?a=1', host: 'example.test', pathname: '/app/', search: '?a=1' };
+
+  test('앱 안 브라우저만 골라낸다', () => {
+    expect(isInApp(KAKAO)).toBe(true);
+    expect(isInApp(INSTA)).toBe(true);
+    expect(isInApp(CHROME)).toBe(false);
+  });
+
+  test('카카오톡은 전용 주소, 다른 안드로이드 앱은 intent, 아이폰의 다른 앱은 주소 복사', () => {
+    expect(outsideUrl(KAKAO, page)).toBe(`kakaotalk://web/openExternal?url=${encodeURIComponent(page.href)}`);
+    expect(outsideUrl(INSTA, page)).toBe('intent://example.test/app/?a=1#Intent;scheme=https;end');
+    expect(outsideUrl(IPHONE_INSTA, page)).toBeNull();
   });
 });

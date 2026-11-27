@@ -18,8 +18,8 @@ const ZERO_AFTER_SWAP = '영은 맨 앞에 올 수 없어';
 
 const toNumber = (digits) => digits.reduce((sum, d) => sum * 10 + d, 0);
 
-function play(ctx, { length }, index) {
-  const cards = drawCards();
+function play(ctx, { length, zero }, index) {
+  const cards = drawCards(Math.random, { zero });
   let picked = [];
   let locked = false;
   const ask = `숫자 카드 ${WORDS[length].count} 장을 골라 봐!`;
