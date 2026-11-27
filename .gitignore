@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+Thumbs.db
+# 비밀 값과 이 컴퓨터에서만 쓰는 설정은 올리지 않는다
+.env*
+.claude/settings.local.json

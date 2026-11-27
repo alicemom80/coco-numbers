@@ -1,0 +1,204 @@
+/* 게임 6개. 놀이판(.field)은 가로 160cqh × 세로 100cqh. 왼쪽 아래에 코코, 아래에 카드. */
+.host { position: absolute; left: 1cqh; bottom: 2cqh; width: 28cqh; height: 30cqh; z-index: 4; }
+.host img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; pointer-events: none; }
+.bubble { position: absolute; left: 2cqh; bottom: 33cqh; max-width: 30cqh; background: rgba(255, 255, 255, 0.94); border: 0.5cqh solid var(--ink); border-radius: 3cqh; padding: 1cqh 2cqh; font-size: calc(3.4cqh * var(--ts, 1)); line-height: 1.3; text-align: center; word-break: keep-all; z-index: 5; pointer-events: none; }
+
+.cards { position: absolute; display: flex; justify-content: center; align-items: center; gap: 1cqh; z-index: 3; }
+.cards.locked { opacity: 0.45; pointer-events: none; }
+.ncard { width: 18cqh; height: 23cqh; border: 0.7cqh solid var(--ink); border-radius: 3cqh; background: var(--card); box-shadow: 0 1cqh 0 rgba(58, 42, 28, 0.3); font-size: calc(13cqh * var(--ts, 1)); line-height: 1; }
+.ncard.c0 { background: #ffd9cc; } .ncard.c1 { background: #fff0b8; } .ncard.c2 { background: #d6f2c4; } .ncard.c3 { background: #cfe9ff; } .ncard.c4 { background: #ead9ff; }
+.ncard.glow { animation: glow 0.45s ease-in-out 4; }
+.slotbox { display: grid; place-items: center; border: 0.7cqh dashed var(--ink); border-radius: 3cqh; background: rgba(255, 255, 255, 0.75); line-height: 1; font-family: var(--font); color: var(--ink); }
+.slotbox.full { border-style: solid; background: var(--card); }
+.shake { animation: shake 0.45s ease-in-out; }
+.bounce { animation: bounce 0.55s ease-out; }
+.hint { animation: glow 0.8s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 3cqh 2cqh #ffd400; scale: 1.08; } }
+@keyframes shake { 25% { translate: -2cqh 0; } 50% { translate: 2cqh 0; } 75% { translate: -1cqh 0; } }
+@keyframes bounce { 35% { translate: 0 -9cqh; rotate: -10deg; } 70% { translate: 0 1cqh; rotate: 6deg; } }
+
+/* 1. 내가 만든 수 */
+.nm-slots { position: absolute; left: 0; right: 0; top: 20cqh; display: flex; justify-content: center; gap: 2cqh; }
+.nm-slots .slotbox { width: 28cqh; height: 36cqh; font-size: calc(24cqh * var(--ts, 1)); }
+.nm-slots.say { animation: bounce 0.8s ease-out; }
+.nm-timer { position: absolute; left: 0; right: 0; top: 60cqh; display: flex; justify-content: center; gap: 2cqh; }
+.nm-timer i { width: 5cqh; height: 5cqh; border-radius: 50%; background: var(--coral); border: 0.5cqh solid var(--ink); }
+.nm-slots .slotbox.swap { transition: translate 0.7s ease-in-out, transform 0.35s ease-in-out; position: relative; }
+.nm-slots .slotbox.over { transform: translateY(-5cqh); z-index: 2; }
+.nm-slots .slotbox.under { transform: translateY(5cqh); }
+.nm-cards { left: 34cqh; right: 13cqh; bottom: 4cqh; gap: 2.4cqh; }
+
+/* 2. 햄버거 만들기 */
+.bg-ticket { position: absolute; left: 50%; top: 13cqh; transform: translateX(-50%); display: flex; gap: 0.6cqh; margin: 0; padding: 1cqh 1.6cqh; list-style: none; background: var(--card); border: 0.5cqh solid var(--ink); border-radius: 2.5cqh; }
+.bg-ticket li { position: relative; width: 12cqh; height: 11cqh; display: grid; place-items: center; }
+.bg-ticket img { max-width: 100%; max-height: 9cqh; }
+.bg-ticket b { position: absolute; left: 0; top: 0; font-weight: 400; font-size: calc(3cqh * var(--ts, 1)); color: var(--soft); }
+.bg-ticket li.done img { opacity: 0.35; }
+.bg-ticket li.done::after { content: '✓'; position: absolute; font-size: 9cqh; color: var(--leaf); }
+.bg-guest { position: absolute; left: 36cqh; top: 30cqh; width: 38cqh; height: 38cqh; object-fit: contain; object-position: bottom; }
+.bg-guest.happy { animation: bounce 0.5s ease-out 2; }
+.bg-plate { position: absolute; left: 82cqh; bottom: 18cqh; width: 40cqh; height: 11cqh; }
+.bg-stack { position: absolute; left: 102cqh; bottom: 22cqh; width: 0; height: 0; transition: translate 0.9s ease-in, scale 0.9s ease-in, opacity 0.9s ease-in; z-index: 2; }
+.bg-stack.eat { translate: -46cqh -8cqh; scale: 0.15; opacity: 0; }
+.bg-layer { position: absolute; left: 0; width: 28cqh; translate: -50% 0; animation: drop 0.25s ease-in; }
+@keyframes drop { from { transform: translateY(-12cqh); } }
+.bg-tray { position: absolute; left: 31cqh; right: 13cqh;bottom: 2cqh; display: flex; justify-content: center; gap: 0.7cqh; z-index: 3; }
+.bg-item { width: 12cqh; height: 13cqh; padding: 0.8cqh; border: 0.5cqh solid var(--ink); border-radius: 2.5cqh; background: var(--card); box-shadow: 0 0.8cqh 0 rgba(58, 42, 28, 0.3); }
+.bg-item img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+
+/* 3. 번쩍 세기 */
+.ff-box { position: absolute; left: 33cqh; top: 17cqh; width: 110cqh; height: 52cqh; border: 0.4cqh dashed rgba(255, 255, 255, 0.3); border-radius: 4cqh; }
+.ff-box .fly { position: absolute; width: 5cqh; height: 5cqh; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, #fffde0 0 30%, #ffe94a 55%, rgba(255, 233, 74, 0) 72%); box-shadow: 0 0 3cqh 1.4cqh rgba(255, 233, 74, 0.55); opacity: 0; }
+.ff-box.on .fly { opacity: 1; animation: blink 0.9s ease-in-out infinite; }
+@keyframes blink { 50% { filter: brightness(1.35); } }
+.ff-cards { left: 30cqh; right: 13cqh; bottom: 4cqh; gap: 0.8cqh; }
+.ff-cards .ncard { width: 9.8cqh; height: 16cqh; font-size: calc(7.5cqh * var(--ts, 1)); border-radius: 2cqh; }
+
+/* 4. 똑같이 나누기 */
+.sh-seats { position: absolute; left: 34cqh; right: 22cqh; top: 14cqh; display: flex; justify-content: center; gap: 3cqh; }
+.sh-seat { width: 33cqh; display: flex; flex-direction: column; align-items: center; }
+.sh-friend { width: 30cqh; height: 30cqh; object-fit: contain; object-position: bottom; pointer-events: none; }
+.sh-plate { width: 33cqh; height: 25cqh; margin-top: -1cqh; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; padding: 2cqh; border-radius: 50%; background: #fffaf0; border: 0.6cqh solid var(--ink); box-shadow: inset 0 0 0 2cqh #f4e6cf; }
+.sh-snack { width: 7cqh; height: 7cqh; touch-action: none; cursor: grab; z-index: 3; }
+.sh-snack img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.sh-snack.drag { z-index: 9; scale: 1.25; }
+.sh-plate .sh-snack, .sh-rest .sh-snack { width: 6.6cqh; height: 6.6cqh; }
+.sh-pool { position: absolute; left: 34cqh; right: 28cqh; bottom: 3cqh; min-height: 19cqh; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 0.6cqh; padding: 1.5cqh; background: rgba(255, 255, 255, 0.85); border: 0.5cqh solid var(--ink); border-radius: 4cqh; }
+.sh-pool .sh-snack { width: 8.4cqh; height: 8.4cqh; }
+.sh-basket { position: absolute; right: 14cqh; bottom: 2cqh; width: 25cqh; height: 28cqh; }
+/* 바구니가 있는 문제: 간식과 숫자카드는 바구니 왼쪽까지만 */
+.game-share .sh-pool.with-basket, .game-share .sh-cards.with-basket { right: 41cqh; }
+.game-share .sh-cards.with-basket .ncard { width: 8.6cqh; }
+.sh-basket > img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.sh-rest { position: absolute; left: 12%; right: 12%; bottom: 6%; height: 45%; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; }
+.sh-cards { left: 34cqh; right: 13cqh; bottom: 4cqh; gap: 0.9cqh; }
+.sh-cards .ncard { width: 11.6cqh; height: 17cqh; font-size: calc(9cqh * var(--ts, 1)); border-radius: 2cqh; }
+
+/* 5. 미로 탈출 */
+.mz-board { position: absolute; left: 43cqh; top: 12cqh; width: 72cqh; height: 72cqh; background: #5fae66; border: 0.8cqh solid #3f7d47; border-radius: 4cqh; overflow: visible; touch-action: none; }
+.mz-board svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mz-board path { fill: none; stroke: #fff1c9; stroke-width: 6.2; stroke-linecap: round; stroke-linejoin: round; }
+.mz-num, .mz-gate, .mz-me { position: absolute; display: grid; place-items: center; pointer-events: none; }
+.mz-num b { display: grid; place-items: center; width: 78%; height: 78%; border-radius: 50%; background: #ffc83a; border: 0.5cqh solid var(--ink); font-weight: 400; font-size: calc(6cqh * var(--ts, 1)); }
+.mz-num.fly { z-index: 8; transition: translate 0.5s ease-in; }
+.mz-gate img { width: 105%; height: 105%; object-fit: contain; }
+.mz-gate.open img { animation: bob 0.8s ease-in-out infinite; }
+.mz-gate.gone { opacity: 0; transition: opacity 0.4s; }
+.mz-me { z-index: 5; transition: left 0.14s, top 0.14s; }
+.mz-me img { width: 112%; height: 112%; object-fit: contain; filter: drop-shadow(0 0.5cqh 0 rgba(0, 0, 0, 0.35)); }
+.mz-slots { position: absolute; left: 31cqh; right: 31cqh; bottom: 2cqh; display: flex; justify-content: center; gap: 0.8cqh; }
+.mz-slots .slotbox { width: 8.4cqh; height: 10.5cqh; font-size: calc(6.4cqh * var(--ts, 1)); border-radius: 1.6cqh; border-width: 0.45cqh; }
+.mz-pad { position: absolute; right: 2cqh; top: 36cqh; display: grid; grid-template-columns: repeat(3, 12cqh); grid-template-rows: repeat(3, 12cqh); gap: 0.8cqh; grid-template-areas: '. u .' 'l . r' '. d .'; }
+.mz-arrow { border-radius: 3cqh; background: var(--card); border: 0.6cqh solid var(--ink); box-shadow: 0 0.8cqh 0 rgba(58, 42, 28, 0.3); font-size: 5cqh; }
+.mz-arrow.d0 { grid-area: u; } .mz-arrow.d1 { grid-area: r; } .mz-arrow.d2 { grid-area: d; } .mz-arrow.d3 { grid-area: l; }
+
+/* 6. 비밀번호 상자 */
+.tr-slots { position: absolute; left: 0; right: 0; top: 14cqh; display: flex; justify-content: center; gap: 2cqh; }
+.tr-slots .slotbox { width: 16cqh; height: 20cqh; font-size: calc(12cqh * var(--ts, 1)); }
+.tr-chest { position: absolute; left: 61cqh; top: 37cqh; width: 38cqh; height: 38cqh; object-fit: contain; object-position: bottom; }
+.tr-chest.rattle { animation: rattle 0.6s ease-in-out; }
+@keyframes rattle { 20% { rotate: -9deg; } 40% { rotate: 9deg; } 60% { rotate: -6deg; } 80% { rotate: 4deg; } }
+.tr-snacks { position: absolute; left: 80cqh; top: 48cqh; width: 0; height: 0; z-index: 2; }
+.tr-snack { position: absolute; width: 15cqh; height: 15cqh; left: -7.5cqh; top: -7.5cqh; animation: burst 0.8s cubic-bezier(0.2, 1.4, 0.5, 1) both; }
+/* 가운데 위의 번호 칸을 가리지 않게 양옆으로 튀어나온다 */
+.tr-snack.s0 { --x: -40cqh; --y: 4cqh; } .tr-snack.s1 { --x: -37cqh; --y: -17cqh; } .tr-snack.s2 { --x: 37cqh; --y: -17cqh; } .tr-snack.s3 { --x: 42cqh; --y: 4cqh; }
+@keyframes burst { from { translate: 0 0; scale: 0.2; } to { translate: var(--x) var(--y); scale: 1; } }
+.tr-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 8; }
+.tr-confetti i { position: absolute; top: -5cqh; width: 2.2cqh; height: 3.4cqh; border-radius: 0.5cqh; opacity: 0; animation: confetti var(--time) ease-in var(--delay) both; }
+@keyframes confetti { from { opacity: 1; translate: 0 0; rotate: 0deg; } 85% { opacity: 1; } to { opacity: 0; translate: var(--drift) 105cqh; rotate: var(--spin); } }
+.tr-cards { left: 31cqh; right: 13cqh; bottom: 4cqh; gap: 0.8cqh; }
+.tr-cards .ncard { width: 10.6cqh; height: 17cqh; font-size: calc(8.5cqh * var(--ts, 1)); border-radius: 2cqh; }
+
+/* 8. 통통 배 6, 톡톡 머리 9 (6은 주황, 9는 파랑) */
+.sn-digit { overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sn-digit .base { stroke: var(--ink); stroke-width: 4; }
+.sn-digit .edge { stroke: var(--ink); stroke-width: 20; }
+.sn-digit .ink { stroke: #ff9f43; stroke-width: 13; }
+.sn-digit.d9 .ink { stroke: #4aa8e8; }
+.sn-digit .ring { stroke: #ffd400; stroke-width: 6; animation: sn-ring 0.7s ease-in-out infinite; }
+@keyframes sn-ring { 50% { opacity: 0.25; } }
+
+.sn-panel { position: absolute; top: 16cqh; width: 48cqh; height: 62cqh; }
+.sn-panel.p6 { left: 37cqh; } .sn-panel.p9 { left: 95cqh; }
+.sn-panel .sn-digit { position: absolute; left: 7cqh; top: 6cqh; width: 34cqh; height: 47.6cqh; }
+.sn-toy { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.5s; }
+/* 체리·풍선은 위에, 숫자는 아래에 (얼굴을 가리지 않게) */
+.sn-panel.show .sn-toy { opacity: 1; height: 40cqh; }
+.sn-panel.show .sn-digit { translate: 10cqh 22cqh; scale: 0.62; transition: translate 0.5s, scale 0.5s; }
+.sn-panel.p6.show .sn-toy { animation: sn-wobble 1.2s ease-in-out 3; transform-origin: 50% 90%; }
+.sn-panel.p9.show .sn-toy { animation: bob 1.4s ease-in-out infinite; }
+.sn-panel.spin .sn-digit { animation: sn-spin 2.4s ease-in-out; }
+@keyframes sn-spin { 35%, 65% { rotate: 180deg; } }
+@keyframes sn-wobble { 25% { rotate: -14deg; } 75% { rotate: 14deg; } }
+.host.tap img { animation: sn-tap 0.45s ease-in-out 5; }
+@keyframes sn-tap { 50% { scale: 1.08 0.93; } }
+.sn-go.rbtn { position: absolute; left: 81.5cqh; bottom: 2cqh; }
+
+.sn-digit.sn-trace { position: absolute; left: 55cqh; top: 12cqh; width: 56cqh; height: 78.4cqh; touch-action: none; cursor: pointer; }
+.sn-trace .ink { stroke: #fff; stroke-width: 13; }
+.sn-digit.d9.sn-trace .ink { stroke: #fff; }
+.sn-trace .dots { stroke: var(--soft); stroke-width: 2.6; stroke-dasharray: 0.1 6; }
+.sn-trace .filled { stroke: #ff9f43; stroke-width: 13; }
+.host.sn-koko { width: 36cqh; height: 40cqh; }
+.bubble.sn-talk { bottom: 43cqh; }
+.sn-trace.d9 .filled { stroke: #4aa8e8; }
+.sn-trace .next { fill: var(--coral); stroke: var(--ink); stroke-width: 2.5; animation: sn-ring 0.7s ease-in-out infinite; }
+.sn-reward-toy { position: absolute; right: 12cqh; top: 28cqh; width: 36cqh; height: 44cqh; object-fit: contain; opacity: 0; pointer-events: none; }
+.sn-reward-toy.show { opacity: 1; animation: sn-wobble 0.6s ease-in-out 3; }
+
+.sn-pool { position: absolute; left: 33cqh; right: 13cqh; bottom: 2cqh; min-height: 20cqh; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 0.6cqh; padding: 1cqh; background: rgba(255, 255, 255, 0.85); border: 0.5cqh solid var(--ink); border-radius: 4cqh; }
+.sn-snack { width: 8.6cqh; height: 8.6cqh; touch-action: none; cursor: grab; z-index: 3; }
+.sn-snack img, .sn-countitem img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.sn-snack.drag, .sn-balloon.drag { z-index: 9; scale: 1.2; }
+.sn-box { position: absolute; left: 40cqh; top: 15cqh; width: 68cqh; height: 54cqh; display: grid; place-items: center; }
+.sn-box.d9 { padding: 3cqh; background: #fffaf0; border: 0.8cqh solid var(--ink); border-radius: 50%; box-shadow: inset 0 0 0 2cqh #cfe9ff; }
+/* 6: 바구니 그림 위쪽에 간식이 모두 보이게 담긴다 */
+.sn-wicker { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; pointer-events: none; }
+.sn-box.d6 { top: 14cqh; height: 61cqh; }
+.sn-box.d6 .sn-inside { position: absolute; left: 0; right: 0; top: 11cqh; z-index: 2; }
+.sn-box .sn-inside { display: grid; grid-template-columns: repeat(3, 13cqh); grid-auto-rows: 13cqh; gap: 1cqh; justify-content: center; align-content: center; }
+.sn-box .sn-snack { width: 13cqh; height: 13cqh; pointer-events: none; }
+.sn-side { position: absolute; right: 8cqh; top: 17cqh; width: 36cqh; height: 52cqh; pointer-events: none; }
+.sn-side-toy { width: 100%; height: 28cqh; object-fit: contain; }
+.sn-side .sn-digit { position: absolute; left: 9cqh; top: 28cqh; width: 18cqh; height: 25cqh; }
+.sn-side.party { animation: sn-wobble 0.6s ease-in-out 3; }
+
+.sn-balloon { position: relative; width: 18cqh; height: 27cqh; padding: 0; touch-action: none; cursor: pointer; }
+.sn-balloon-art { width: 100%; height: 100%; object-fit: contain; object-position: top; pointer-events: none; }
+.sn-balloon .sn-digit { position: absolute; left: 50%; top: 2.6cqh; width: 10cqh; height: 14cqh; translate: -50% 0; pointer-events: none; }
+.sn-balloon .sn-digit .ink { stroke: #fff; }
+.sn-balloon .sn-digit .base { stroke-width: 5; }
+.sn-sky { position: absolute; left: 33cqh; right: 13cqh; top: 12cqh; display: flex; justify-content: center; gap: 1.5cqh; }
+.sn-basket { position: absolute; bottom: 2cqh; width: 53cqh; height: 52cqh; }
+.sn-basket.b6 { left: 34cqh; } .sn-basket.b9 { left: 92cqh; }
+.sn-basket > * { pointer-events: none; }
+.sn-tag { position: absolute; left: 50%; bottom: 3cqh; translate: -50% 0; display: flex; align-items: center; gap: 1cqh; padding: 0.8cqh 2cqh; background: #fffaf0; border: 0.5cqh solid var(--ink); border-radius: 3cqh; }
+.sn-label-toy { width: 11cqh; height: 15cqh; object-fit: contain; }
+.sn-tag .sn-digit { width: 11cqh; height: 15.4cqh; }
+.sn-basket .sn-inside { position: absolute; left: 0; right: 0; top: 4cqh; height: 22cqh;display: flex; justify-content: center; gap: 1cqh; z-index: 2; }
+.sn-basket .sn-balloon { width: 14cqh; height: 21cqh; }
+.sn-basket .sn-balloon .sn-digit { top: 2cqh; width: 7.6cqh; height: 10.6cqh; }
+
+.sn-countarea { position: absolute; left: 44cqh; right: 28cqh; top: 12cqh; height: 56cqh; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 2cqh; }
+.sn-countitem { position: relative; width: 16cqh; height: 16cqh; padding: 0; }
+.sn-countitem b { position: absolute; right: -1cqh; top: -1cqh; display: none; width: 7cqh; height: 7cqh; border-radius: 50%; place-items: center; background: var(--sun); border: 0.4cqh solid var(--ink); font-weight: 400; font-size: calc(4.4cqh * var(--ts, 1)); }
+.sn-countitem.counted b { display: grid; }
+.sn-countarea.party { animation: bounce 0.55s ease-out 2; }
+.sn-cards { left: 31cqh; right: 13cqh; bottom: 4cqh; gap: 8cqh; }
+
+.sn-float { position: absolute; left: 36cqh; right: 16cqh; top: 14cqh; display: grid; grid-template-columns: repeat(4, 18cqh); justify-content: space-around; row-gap: 10cqh; }
+.sn-float .sn-balloon { animation: bob 2.2s ease-in-out infinite; transition: scale 0.25s, opacity 0.25s; }
+.sn-float .sn-balloon:nth-child(odd) { animation-delay: -1.1s; margin-top: 5cqh; }
+.sn-float .sn-balloon.shake { animation: shake 0.45s ease-in-out; }
+.sn-float .sn-balloon.popped { scale: 1.5; opacity: 0; pointer-events: none; }
+.sn-float.away { translate: 0 -110cqh; transition: translate 1s ease-in; }
+
+.sn-hint { position: absolute; left: 60cqh; top: 20cqh; width: 46cqh; height: 56cqh; display: grid; place-items: center; background: rgba(255, 255, 255, 0.95); border: 0.8cqh solid var(--ink); border-radius: 5cqh; z-index: 12; pointer-events: none; }
+.sn-hint .sn-hint-toy { position: absolute; width: 90%; height: 90%; object-fit: contain; opacity: 0.4; }
+.sn-hint .sn-digit { position: relative; width: 30cqh; height: 42cqh; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-float .sn-balloon, .sn-panel.show .sn-toy, .sn-side.party { animation: none; }
+  .ff-box.on .fly, .mz-gate.open img { animation: none; }
+  .tr-confetti { display: none; }
+}

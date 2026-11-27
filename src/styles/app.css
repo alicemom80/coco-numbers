@@ -1,0 +1,88 @@
+/* 공통 화면: 막대, 시작, 오프닝, 놀이 고르기, 보상, 코코 방, 부모 메뉴. 크기는 무대 높이 기준(cqh). */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+button { font-family: var(--font); color: var(--ink); border: 0; background: none; padding: 0; cursor: pointer; }
+img { -webkit-user-drag: none; }
+.press:active { scale: 0.94; }
+.ico { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+
+.bg { position: absolute; inset: 0; }
+.bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.screen { padding: 0; }
+.field { position: absolute; left: 50%; top: 0; width: 160cqh; height: 100cqh; transform: translateX(-50%); }
+
+/* 위쪽 막대: 빈 곳은 아래 화면이 눌리게 */
+.bar { position: absolute; left: 0; right: 0; top: 0; z-index: 10; display: flex; align-items: center; gap: 2cqh; padding: 1.5cqh 3cqh; pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.bar .spacer { flex: 1; pointer-events: none; }
+.pbtn, .backbtn, .replaybtn { position: relative; width: 10cqh; height: 10cqh; flex: none; border-radius: 50%; filter: drop-shadow(0 0.6cqh 0 rgba(58, 42, 28, 0.25)); }
+/* 다시 듣기: 설정 바로 아래. 뒤로 가기: 오른쪽 아래 (막대와 화면의 위쪽 끝을 기준으로) */
+.replaybtn { position: absolute; left: 3cqh; top: 13cqh; }
+.backbtn { position: absolute; right: 1.5cqh; top: 87.5cqh; z-index: 9; }
+.pbtn { overflow: hidden; touch-action: none; }
+.pbtn::after { content: ''; position: absolute; inset: 0; background: rgba(255, 200, 58, 0.45); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.pbtn.holding::after { transition: transform var(--hold-ms, 1s) linear; transform: scaleX(1); }
+.ptip { position: absolute; z-index: 1; left: 15cqh; top: 4cqh; background: #fff; border: 0.4cqh solid var(--ink); border-radius: 2cqh; padding: 0.8cqh 2cqh; font-size: calc(3cqh * var(--ts, 1)); }
+.qdots { display: flex; gap: 1.2cqh; align-items: center; }
+.qdots i { width: 3.4cqh; height: 3.4cqh; border-radius: 50%; background: #fff; border: 0.4cqh solid var(--ink); }
+.qdots i.on { background: var(--sun); }
+.starbtn { position: relative; width: 11cqh; height: 11cqh; flex: none; }
+.starbtn b { position: absolute; right: -0.6cqh; bottom: 0; min-width: 4.4cqh; height: 4.4cqh; border-radius: 2.2cqh; background: var(--coral); color: #fff; font-weight: 400; font-size: calc(3cqh * var(--ts, 1)); display: grid; place-items: center; border: 0.4cqh solid var(--ink); padding: 0 0.8cqh; }
+.toast { position: absolute; left: 50%; bottom: 6cqh; transform: translateX(-50%); z-index: 40; background: var(--ink); color: #fff; border-radius: 3cqh; padding: 1.4cqh 3cqh; font-size: calc(3.4cqh * var(--ts, 1)); }
+.rbtn { width: 17cqh; height: 17cqh; filter: drop-shadow(0 0.9cqh 0 rgba(58, 42, 28, 0.25)); }
+
+/* 시작 */
+.screen.start { justify-content: center; gap: 2cqh; }
+.title { margin: 0; font-weight: 400; font-size: calc(10cqh * var(--ts, 1)); color: #fff; text-shadow: 0.5cqh 0.5cqh 0 var(--ink), -0.5cqh 0.5cqh 0 var(--ink), 0.5cqh -0.5cqh 0 var(--ink), -0.5cqh -0.5cqh 0 var(--ink), 0 1.1cqh 0 var(--ink); }
+.start .hero { height: 50cqh; animation: bob 2.4s ease-in-out infinite; }
+.copyright { position: absolute; bottom: 1cqh; left: 50%; transform: translateX(-50%); white-space: nowrap;font-size: 2.2cqh; color: var(--ink); background: rgba(255, 255, 255, 0.7); border-radius: 1cqh; padding: 0 1cqh; }
+@keyframes bob { 50% { translate: 0 -2cqh; } }
+
+/* 오프닝 영상 */
+.intro { position: absolute; inset: 0; z-index: 30; background: #58c2fb; transition: opacity 0.9s ease; }
+.intro.gone { opacity: 0; pointer-events: none; }
+.intro-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* 놀이 고르기 */
+.menu-grid { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(4, 34cqh); gap: 5cqh 4cqh; }
+.menu-card { position: relative; width: 34cqh; height: 33cqh;filter: drop-shadow(0 0.8cqh 0 rgba(58, 42, 28, 0.25)); }
+.menu-frame { width: 100%; height: 100%; pointer-events: none; }
+.menu-icon { position: absolute; left: 50%; top: 49%; width: 66%; height: 62%; object-fit: contain; transform: translate(-50%, -50%); pointer-events: none; }
+.menu-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.menu-star { position: absolute; right: -1cqh; top: -1cqh; width: 10cqh; height: 10cqh; }
+
+/* 보상 */
+.glowbg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, rgba(255, 246, 216, 0.98), rgba(255, 246, 216, 0.35) 70%); }
+.screen.reward { justify-content: center; gap: 3cqh; }
+.rw-koko { position: absolute; left: 50%; margin-left: -76cqh; bottom: 6cqh; height: 42cqh; animation: bob 1.4s ease-in-out infinite; }
+.rw-sticker { position: relative; width: 46cqh; height: 46cqh; object-fit: contain; animation: pop-in 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.rw-text { position: relative; margin: 0; font-size: calc(6cqh * var(--ts, 1)); background: rgba(255, 255, 255, 0.9); border-radius: 4cqh; padding: 0.8cqh 3.4cqh; }
+.screen.reward .rbtn { position: relative; }
+@keyframes pop-in { from { scale: 0.2; } }
+
+/* 코코 방 */
+.room-sticker { position: absolute; width: 16cqh; height: 16cqh; transform: translate(-50%, -50%); touch-action: none; cursor: grab; z-index: 2; }
+.room-sticker img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.room-sticker.drag { z-index: 8; filter: drop-shadow(0 2cqh 1cqh rgba(58, 42, 28, 0.35)); }
+.room-tray { position: absolute; left: 14cqh; right: 14cqh; bottom: 1.5cqh; min-height: 19cqh; display: flex; flex-wrap: wrap; justify-content: center; gap: 1cqh; padding: 1.5cqh; background: rgba(255, 255, 255, 0.88); border: 0.5cqh dashed var(--coral); border-radius: 4cqh; z-index: 3; }
+.room-tray .room-sticker { position: relative; transform: none; }
+
+/* 부모님 메뉴 */
+.modal { position: absolute; inset: 0; z-index: 30; background: rgba(30, 42, 74, 0.55); display: grid; place-items: center; }
+.panel { background: var(--card); border-radius: 3.5cqh; padding: 3.4cqh 4.4cqh; width: 80cqh; display: flex; flex-direction: column; gap: 1.6cqh; }
+.panel h3 { margin: 0; font-weight: 400; font-size: calc(4.6cqh * var(--ts, 1)); }
+.panel .left { font-size: calc(3cqh * var(--ts, 1)); color: var(--soft); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 2cqh; font-size: calc(3.2cqh * var(--ts, 1)); border-top: 0.25cqh solid #eee3cf; padding-top: 1.4cqh; }
+.row button, .panel .close { background: #f2e7d2; border-radius: 2.4cqh; padding: 1cqh 2.6cqh; font-size: calc(3cqh * var(--ts, 1)); white-space: nowrap; }
+.row button.danger { background: var(--coral); color: #fff; }
+.row a.ig { background: #f2e7d2; color: var(--ink); text-decoration: none; border-radius: 2.4cqh; padding: 1cqh 2.6cqh; font-size: calc(3cqh * var(--ts, 1)); white-space: nowrap; }
+/* 인스타 아이콘 (한글 앱과 같은 직접 그린 단순 모양) */
+.igicon { display: inline-block; position: relative; width: 1.25em; height: 1.25em; margin-right: 0.35em; vertical-align: -0.28em; border-radius: 0.34em; background: radial-gradient(circle at 30% 107%, #fdf497 0, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.igicon::before { content: ''; position: absolute; inset: 0.2em; border: 0.09em solid #fff; border-radius: 0.3em; background: radial-gradient(circle at 78% 24%, #fff 0, #fff 0.07em, transparent 0.08em); }
+.igicon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0.32em; height: 0.32em; transform: translate(-50%, -50%); border: 0.09em solid #fff; border-radius: 50%; }
+.panel .close { align-self: center; padding: 1.2cqh 5cqh; }
+.copyright-note { align-self: center; font-size: 2.2cqh; color: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .start .hero, .rw-koko, .rw-sticker { animation: none; }
+}

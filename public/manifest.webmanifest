@@ -1,0 +1,17 @@
+{
+  "name": "코코의 숫자놀이터",
+  "short_name": "코코 숫자놀이터",
+  "description": "만 3~7세 아이가 코코와 함께 숫자를 익히는 놀이",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1E2A4A",
+  "theme_color": "#1E2A4A",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
