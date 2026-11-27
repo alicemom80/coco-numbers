@@ -6,8 +6,7 @@ import { stopVoice } from '../audio/voice.js';
 
 const GUIDE = Object.freeze({
   empty: '놀이를 끝내면 스티커를 받을 수 있어.',
-  waiting: '아래 스티커를 손가락으로 끌어서 원하는 곳에 놓아 봐!',
-  placed: '놓은 스티커도 다시 옮길 수 있어.',
+  tidy: '코코의 방 정리해줘.',
 });
 
 export const roomScreen = {
@@ -36,9 +35,7 @@ export const roomScreen = {
       const waiting = items.filter((i) => !isPlaced(i));
       tray.replaceChildren(...waiting.map(piece));
       tray.hidden = waiting.length === 0;
-      let next = GUIDE.placed;
-      if (items.length === 0) next = GUIDE.empty;
-      else if (waiting.length > 0) next = GUIDE.waiting;
+      const next = items.length === 0 ? GUIDE.empty : GUIDE.tidy;
       if (next === guide) return;
       guide = next;
       talk.textContent = guide;
