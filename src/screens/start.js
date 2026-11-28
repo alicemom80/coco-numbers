@@ -30,6 +30,11 @@ export const startScreen = {
       enterFullscreen();
       app.startSound();
       playIntro(() => {
+        // 오늘 놀이 시간을 이미 다 썼으면 바로 쉬는 화면
+        if (app.isTimeOver()) {
+          app.go('lock');
+          return;
+        }
         app.go('menu');
         setTimeout(() => app.say(GREETING), GREETING_DELAY_MS);
       });

@@ -1,10 +1,35 @@
 // 게임 공통 틀: 16:10 놀이판, 화면을 떠나면 멈추는 타이머·말·반복 그리기, 문제 순서, 끌어다 놓기.
 import { h, art } from '@공통/widgets/dom.js';
 import { pickOne } from '@공통/games/logic.js';
-import { stopVoice } from '../audio/voice.js';
+import { stopVoice, isSpeaking } from '../audio/voice.js';
+import { createIdleWatch } from '../logic/idle.js';
+import { IDLE_LINE } from '../logic/lines.js';
 
 export const PRAISES = Object.freeze(['좋아!', '최고야!', '잘했어!', '멋져!', '딩동댕!']);
 const NEXT_WAIT_MS = 500;
+const IDLE_CHECK_MS = 1000;
+
+/** 한동안 아무것도 안 하면 다시 듣기를 알려 준다. paused(): 알리면 안 되는 때. 돌려주는 stop()으로 끈다 */
+function watchIdle(app, paused) {
+  const watch = createIdleWatch();
+  const listeners = new AbortController();
+  const touch = (ev) => {
+    if (ev.type !== 'pointermove' || ev.buttons) watch.touch(); // 마우스만 지나가는 것은 빼고
+  };
+  ['pointerdown', 'pointermove', 'keydown'].forEach((type) =>
+    window.addEventListener(type, touch, { signal: listeners.signal, capture: true }));
+  const timer = setInterval(() => {
+    const busy = isSpeaking() || document.hidden || document.querySelector('.modal') || paused();
+    if (watch.due(Boolean(busy))) app.say(IDLE_LINE);
+  }, IDLE_CHECK_MS);
+  return {
+    reset: () => watch.reset(),
+    stop: () => {
+      clearInterval(timer);
+      listeners.abort();
+    },
+  };
+}
 
 /**
  * rounds(): 문제 목록, play(ctx, 문제, 번호): 한 문제를 그리고, 맞히면 ctx.solved()를 부른다.
@@ -25,6 +50,8 @@ export function defineGame({ key, background, rounds, play, intro = null }) {
       const list = rounds();
       let index = 0;
       let explaining = Boolean(intro); // 첫 문제 전의 설명 장면: intro(ctx, 시작하기)
+      let cleared = false; // 맞힌 뒤 다음 문제로 넘어가는 동안
+      const idle = watchIdle(app, () => cleared);
 
       function flush() {
         timers.forEach((r) => {
@@ -61,6 +88,7 @@ export function defineGame({ key, background, rounds, play, intro = null }) {
           /** 맞혔다: 짧게 칭찬하고 다음 문제로. 마지막이면 보상 */
           async solved(praise = pickOne(PRAISES)) {
             solving = true;
+            cleared = true;
             app.sfx.yes();
             app.bar.setDots(index + 1, list.length);
             if (!(await ctx.say(praise))) return;
@@ -78,6 +106,8 @@ export function defineGame({ key, background, rounds, play, intro = null }) {
       function start() {
         if (!alive) return;
         turn += 1;
+        cleared = false;
+        idle.reset();
         flush();
         field.replaceChildren();
         app.bar.setDots(index, list.length);
@@ -93,6 +123,7 @@ export function defineGame({ key, background, rounds, play, intro = null }) {
 
       stop = () => {
         alive = false;
+        idle.stop();
         flush();
       };
       app.bar.setBack(() => app.go('menu'), '놀이 고르기');

@@ -35,6 +35,9 @@ function done() {
   resolve?.();
 }
 
+/** 지금 말하는 중인지 */
+export const isSpeaking = () => finish !== null;
+
 export function stopVoice() {
   token += 1;
   done();

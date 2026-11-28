@@ -2,6 +2,7 @@
 import { h, art } from '@공통/widgets/dom.js';
 import { readNumber } from '../logic/numbers.js';
 import { mazeRounds } from '../logic/rounds.js';
+import { mazeLine } from '../logic/lines.js';
 import { makeLevel, canMove, mazeStep, STEPS } from '../logic/maze.js';
 import { defineGame, host, bubble, replay, pointIn } from './kit.js';
 
@@ -12,7 +13,6 @@ const ARROWS = [
   { dir: 1, label: '오른쪽', mark: '▶' }, { dir: 2, label: '아래', mark: '▼' },
 ];
 const KEYS = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3 };
-const REVERSE_AT = 6; // 7번째 문제부터 거꾸로
 
 /** 길을 둥글고 굵은 선으로 그린다 */
 function drawPaths(level) {
@@ -38,7 +38,7 @@ export const mazeGame = defineGame({
   key: 'maze',
   background: 'forest',
   rounds: () => mazeRounds(),
-  play(ctx, { size, sequence }, index) {
+  play(ctx, { size, sequence }) {
     const level = makeLevel(size, sequence);
     let me = level.start;
     let state = { got: 0, taken: [] };
@@ -51,9 +51,7 @@ export const mazeGame = defineGame({
     const player = h('div', { class: 'mz-me', style: at(me) }, art('character', 'koko-idle', { alt: '코코' }));
     const board = h('div', { class: 'mz-board' }, drawPaths(level), [...items.values()], gate, player);
     const slots = h('div', { class: 'mz-slots' }, sequence.map(() => h('span', { class: 'slotbox' })));
-    const first = readNumber(sequence[0]);
-    const ask = `${first}부터 순서대로 숫자를 모아 봐!`;
-    const line = index === REVERSE_AT ? `이번엔 거꾸로야! ${ask}` : ask;
+    const line = mazeLine(sequence);
     const talk = bubble(line);
 
     /** 모은 숫자가 아래 칸으로 날아간다 */

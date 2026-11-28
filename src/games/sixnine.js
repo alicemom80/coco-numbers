@@ -1,4 +1,4 @@
-// 8. 통통 배 6, 톡톡 머리 9: 설명 장면 → 따라 쓰기·담기 → 바구니 나누기 → 세어 고르기 → 모두 찾기
+// 8. 통통 배 6, 쓰담쓰담 머리 9: 설명 장면 → 따라 쓰기·담기 → 바구니 나누기 → 세어 고르기 → 모두 찾기
 import { h, art } from '@공통/widgets/dom.js';
 import { pickOne } from '@공통/games/logic.js';
 import { sixNineRounds, traceProgress } from '../logic/sixnine.js';

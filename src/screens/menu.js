@@ -2,7 +2,7 @@
 import { h, art } from '@공통/widgets/dom.js';
 
 export const GAMES = Object.freeze([
-  { key: 'sixnine', name: '통통 배 6, 톡톡 머리 9', icon: 'menu-sixnine' },
+  { key: 'sixnine', name: '통통 배 6, 쓰담쓰담 머리 9', icon: 'menu-sixnine' },
   { key: 'number', name: '내가 만든 수', icon: 'menu-number' },
   { key: 'three', name: '세 자리 수 만들기', icon: 'menu-three' },
   { key: 'burger', name: '햄버거 만들기', icon: 'menu-burger' },

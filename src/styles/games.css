@@ -39,7 +39,11 @@
 .bg-guest.happy { animation: bounce 0.5s ease-out 2; }
 .bg-plate { position: absolute; left: 82cqh; bottom: 18cqh; width: 40cqh; height: 11cqh; }
 .bg-stack { position: absolute; left: 102cqh; bottom: 22cqh; width: 0; height: 0; transition: translate 0.9s ease-in, scale 0.9s ease-in, opacity 0.9s ease-in; z-index: 2; }
-.bg-stack.eat { translate: -46cqh -8cqh; scale: 0.15; opacity: 0; }
+/* 입에 거의 닿았을 때 사라진다. 가는 곳(translate)은 손님마다 달라 burger.js 가 정한다 */
+.bg-stack.eat { scale: 0.1; opacity: 0; transition: translate 0.9s ease-in, scale 0.9s ease-in, opacity 0.2s ease-in 0.8s; }
+.bg-name { position: absolute; right: 3cqh; top: 42cqh; width: 30cqh; padding: 2cqh 1cqh; text-align: center; word-break: keep-all; font-size: calc(6cqh * var(--ts, 1)); line-height: 1.2; background: var(--card); border: 0.6cqh solid var(--ink); border-radius: 3cqh; z-index: 3; pointer-events: none; }
+.bg-name.pop { animation: name-pop 0.35s ease-out; }
+@keyframes name-pop { from { scale: 0.6; } }
 .bg-layer { position: absolute; left: 0; width: 28cqh; translate: -50% 0; animation: drop 0.25s ease-in; }
 @keyframes drop { from { transform: translateY(-12cqh); } }
 .bg-tray { position: absolute; left: 31cqh; right: 13cqh;bottom: 2cqh; display: flex; justify-content: center; gap: 0.7cqh; z-index: 3; }

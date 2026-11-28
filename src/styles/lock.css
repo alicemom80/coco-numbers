@@ -1,0 +1,16 @@
+/* 쉬는 화면 (한글 앱의 모양을 옮김). 배경 그림은 밤하늘(.bg), 그 위에 살짝 어두운 막 */
+.screen.lock { justify-content: center; gap: 2cqh; padding-top: 4cqh; color: #fff; text-shadow: 0 0.3cqh 0.8cqh rgba(0, 0, 0, 0.6); background: rgba(10, 16, 40, 0.3); }
+.lock .sleepy { height: 36cqh; transform: rotate(-8deg); filter: brightness(0.85); }
+.lock p { position: relative; margin: 0; font-size: calc(5cqh * var(--ts, 1)); }
+.lock p.mission { font-size: calc(3.6cqh * var(--ts, 1)); color: #ffe07a; background: rgba(10, 16, 40, 0.5); padding: 0.8cqh 3cqh; border-radius: 3cqh; }
+.zzz { position: absolute; left: 58%; top: 14cqh; font-size: calc(6cqh * var(--ts, 1)); animation: float 3s ease-in-out infinite; }
+@keyframes float { 50% { transform: translate(2cqh, -3cqh); opacity: 0.6; } }
+
+/* 꾹 누르기 버튼: 누르는 동안 노란 막대가 왼쪽부터 찬다 */
+.hold { position: relative; overflow: hidden; touch-action: none; background: rgba(10, 16, 40, 0.55); color: #fff; font-size: calc(3cqh * var(--ts, 1)); padding: 1.4cqh 4cqh; border-radius: 4cqh; }
+.hold::after { content: ''; position: absolute; inset: 0; background: rgba(255, 200, 58, 0.45); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.hold.holding::after { transition: transform var(--hold-ms, 1s) linear; transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .zzz { animation: none; }
+}

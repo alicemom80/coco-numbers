@@ -3,6 +3,9 @@ import '@fontsource/jua';
 import './styles/base.css';
 import './styles/app.css';
 import './styles/games.css';
+import './styles/lock.css';
+import { createClock, timeState, WARN_TEXT } from './app/playtime.js';
+import { lockScreen } from './screens/lock.js';
 import { art, setArtLookup } from '@공통/widgets/dom.js';
 import { createProgressStore } from './storage/progress.js';
 import { grantSticker } from './logic/collection.js';
@@ -33,7 +36,7 @@ watchTextScale();
 
 const $ = (id) => document.getElementById(id);
 const SCREENS = {
-  start: startScreen, menu: menuScreen, reward: rewardScreen, room: roomScreen,
+  start: startScreen, menu: menuScreen, reward: rewardScreen, room: roomScreen, lock: lockScreen,
   number: numberGame, three: threeGame, burger: burgerGame,firefly: fireflyGame, share: shareGame, maze: mazeGame, treasure: treasureGame, sixnine: sixNineGame,
 };
 
@@ -51,13 +54,18 @@ const app = {
   get progress() {
     return progress;
   },
-  /** 기록 바꾸기: 새 객체를 만들어 저장한다. change 는 객체 또는 (기록) => 객체 */
-  update(change) {
+  /** 기록 바꾸기: 새 객체를 만든다. change 는 객체 또는 (기록) => 객체 */
+  update(change, { save = true } = {}) {
     const patch = typeof change === 'function' ? change(progress) : change;
     progress = Object.freeze({ ...progress, ...patch });
-    store.save(progress);
+    if (save) store.save(progress);
   },
+  /** 기록 지우기: 스티커와 별만. 놀이 시간과 시간 제한은 그대로 */
   reset: () => app.update({ items: [], done: {} }),
+  get current() {
+    return router.current;
+  },
+  isTimeOver: () => timeState(progress) === 'over',
   go: (name, params) => router.go(name, params),
   /** 게임을 끝냈다: 스티커 한 장을 주고 보상 화면으로 */
   finish(gameKey) {
@@ -98,6 +106,24 @@ const router = createRouter({
   },
 });
 
+// 놀이 시간: 1초마다 재고, 1분 전에 알리고, 다 되면 하던 놀이를 마친 뒤(놀이 고르기·코코 방) 쉬는 화면으로
+const LOCK_NOW = ['menu', 'room'];
+const CLOCK_PAUSED = ['start', 'lock'];
+const clock = createClock({
+  getProgress: () => progress,
+  update: (change, options) => app.update(change, options),
+  isPaused: () => document.hidden || CLOCK_PAUSED.includes(router.current?.name),
+  onWarn: () => say(WARN_TEXT),
+  onOver: () => {
+    if (!parentMenu.isOpen && LOCK_NOW.includes(router.current.name)) router.go('lock');
+  },
+});
+// 화면이 꺼질 때(다른 앱으로 갈 때) 쓴 시간을 바로 저장
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) store.save(progress);
+});
+
 blockBackButton();
 router.go('start');
+clock.start();
 registerOffline({ canReload: () => router.current?.name === 'start' });

@@ -3,21 +3,19 @@ import { h, art } from '@공통/widgets/dom.js';
 import { pickOne } from '@공통/games/logic.js';
 import { shareRounds, judgeShare } from '../logic/rounds.js';
 import { numberCards } from '../widgets/cards.js';
-import { defineGame, host, bubble, replay, enableDrag, elementAt } from './kit.js';
+import { countPhrase, shareLines, SHARE_SNACKS } from '../logic/lines.js';
+import { defineGame, host, bubble, replay, enableDrag, elementAt, PRAISES } from './kit.js';
 
-const SNACKS = ['cookie', 'donut', 'cupcake', 'lollipop'];
 const ANSWERS = Array.from({ length: 9 }, (_, i) => i + 1);
 const SAD_MS = 2000;
-const HINT = '이번엔 간식이 남을 거야! 똑같이 나누고 남는 건 바구니에 넣어 줘';
-const ASK = '친구들에게 똑같이 나눠 줘!';
-const QUESTION = '한 친구가 몇 개 받았지?';
 
 export const shareGame = defineGame({
   key: 'share',
   background: 'picnic',
   rounds: () => shareRounds(),
   play(ctx, { total, friends, hasRemainder }) {
-    const snack = pickOne(SNACKS);
+    const snack = pickOne(SHARE_SNACKS);
+    const { ask, question } = shareLines(snack, hasRemainder);
     let done = false;
     let answering = false;
 
@@ -31,7 +29,7 @@ export const shareGame = defineGame({
     const basket = hasRemainder
       ? h('div', { class: 'sh-target sh-basket' }, art('prop', 'basket'), h('div', { class: 'sh-rest' }))
       : null;
-    const talk = bubble(hasRemainder ? HINT : ASK);
+    const talk = bubble(ask);
     const speak = (text) => {
       talk.textContent = text;
       return ctx.say(text);
@@ -58,16 +56,19 @@ export const shareGame = defineGame({
       if (!(await ctx.wait(500))) return;
       pool.replaceWith(numberCards(ANSWERS, (value, card) => {
         if (!answering) return;
+        const picked = countPhrase(value, '개');
         if (value === result.each) {
           answering = false;
-          ctx.solved();
+          talk.textContent = `${picked}!`;
+          ctx.solved(`${picked}! ${pickOne(PRAISES)}`);
           return;
         }
         ctx.sfx.boing();
         replay(card, 'shake');
+        ctx.app.say(picked);
       }, `sh-cards${beside}`));
       answering = true;
-      speak(QUESTION);
+      speak(question);
     }
 
     const stopDrag = enableDrag(ctx.field, {
@@ -87,9 +88,9 @@ export const shareGame = defineGame({
 
     ctx.field.append(...[seats, pool, basket, host(), talk].filter(Boolean));
     ctx.onReplay(() => {
-      if (answering) speak(QUESTION);
-      else if (!done) speak(hasRemainder ? HINT : ASK);
+      if (answering) speak(question);
+      else if (!done) speak(ask);
     });
-    ctx.say(hasRemainder ? HINT : ASK);
+    ctx.say(ask);
   },
 });

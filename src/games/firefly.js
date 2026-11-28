@@ -1,9 +1,11 @@
 // 3. 번쩍 세기: 날아다니는 반딧불을 잠깐 보고, 가려진 뒤 몇 마리였는지 카드를 고른다.
 import { h } from '@공통/widgets/dom.js';
 import { fireflyRounds } from '../logic/rounds.js';
+import { countPhrase } from '../logic/lines.js';
+import { pickOne } from '@공통/games/logic.js';
 import { createFlies, stepFlies, FLY_BOX } from '../logic/flies.js';
 import { numberCards } from '../widgets/cards.js';
-import { defineGame, host, bubble, replay } from './kit.js';
+import { defineGame, host, bubble, replay, PRAISES } from './kit.js';
 
 const ANSWERS = Array.from({ length: 11 }, (_, i) => i);
 const MAX_FRAME_SEC = 0.05; // 화면이 잠깐 멈췄다 돌아와도 한 번에 멀리 가지 않게
@@ -68,7 +70,7 @@ export const fireflyGame = defineGame({
       if (value === count) {
         showFlies();
         talk.textContent = `${count}마리!`;
-        ctx.solved();
+        ctx.solved(`${countPhrase(count, '마리')}! ${pickOne(PRAISES)}`);
         return;
       }
       ctx.sfx.boing();

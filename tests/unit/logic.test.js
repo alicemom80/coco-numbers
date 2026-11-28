@@ -310,15 +310,19 @@ describe('저장 기록', () => {
 
   test('저장하고 다시 읽는다', () => {
     const store = createProgressStore(memory());
-    const progress = { items: [{ id: 1, key: 'ball', x: 0.7, y: 0.5 }], done: { number: true } };
+    const progress = {
+      items: [{ id: 1, key: 'ball', x: 0.7, y: 0.5 }], done: { number: true },
+      limitMin: 20, day: '2026-11-28', usedMs: 1000, bonusMs: 0, room: 2,
+    };
     expect(store.save(progress)).toBe(true);
-    expect(store.load()).toEqual(progress);
+    expect(store.load('2026-11-28')).toEqual(progress);
+    expect(store.load('2026-11-29')).toEqual({ ...progress, day: '2026-11-29', usedMs: 0 });
   });
 
   test('깨진 값은 기본값', () => {
-    expect(createProgressStore(memory('{{{')).load()).toEqual({ items: [], done: {} });
+    expect(createProgressStore(memory('{{{')).load()).toMatchObject({ items: [], done: {}, limitMin: 15, usedMs: 0 });
     expect(sanitize({ items: [{ id: 'x', key: 'nope' }, { id: 2, key: 'ball' }], done: 3 }))
-      .toEqual({ items: [{ id: 2, key: 'ball', x: null, y: null }], done: {} });
+      .toMatchObject({ items: [{ id: 2, key: 'ball', x: null, y: null }], done: {} });
   });
 });
 

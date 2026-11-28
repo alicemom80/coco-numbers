@@ -7,15 +7,15 @@ export const DIGIT_BOX = Object.freeze({ w: 100, h: 140 });
 
 export const FACTS = Object.freeze({
   6: Object.freeze({
-    word: '여섯', sino: '육', object: '육을', toy: 'cherry', pose: 'koko-belly',
+    word: '여섯', sino: '육', object: '육을', toy: 'kid-belly', pose: 'koko-belly',
     chant: '통통 배 육!', where: '배가 어디 있나?', write: '쭉 내려와서 아래에 동글!',
     // 쓰는 차례대로 그린 선, round: 동그란 부분의 가운데
     path: 'M70 14 C40 30 24 62 24 92 C24 114 38 126 52 126 C68 126 78 114 78 98 C78 82 68 72 53 72 C38 72 26 82 24 94',
     round: [51, 99],
   }),
   9: Object.freeze({
-    word: '아홉', sino: '구', object: '구를', toy:'balloon', pose: 'koko-head',
-    chant: '톡톡 머리 구!', where: '머리가 어디 있나?', write: '위에 동글하고 아래로 쭉!',
+    word: '아홉', sino: '구', object: '구를', toy: 'kid-head', pose: 'koko-head',
+    chant: '쓰담쓰담 머리 구!',where: '머리가 어디 있나?', write: '위에 동글하고 아래로 쭉!',
     path: 'M76 42 C74 25 63 14 50 14 C35 14 23 26 23 43 C23 59 34 70 49 70 C64 70 76 58 76 42 C78 78 66 108 36 126',
     round: [49, 42],
   }),
@@ -45,7 +45,7 @@ export function digitArt(digit, { ring = false, className = '' } = {}) {
 
 const HINT_MS = 2400;
 
-/** 틀렸을 때: 코코의 질문과 함께 숫자의 동그란 부분이 반짝이고 체리·풍선이 겹쳐 보인다 */
+/** 틀렸을 때: 코코의 질문과 함께 숫자의 동그란 부분이 반짝이고 아이 그림이 겹쳐 보인다 */
 export async function hint(ctx, digit) {
   ctx.field.querySelector('.sn-hint')?.remove();
   const card = h('div', { class: `sn-hint d${digit}` },
@@ -60,7 +60,7 @@ const SPIN_MS = 1300;
 const BETWEEN_MS = 600;
 const SCENES = [
   [6, '동그란 배가 아래에 있어. 배를 통통!'],
-  [9, '동그란 머리가 위에 있어. 머리를 톡톡!'],
+  [9, '동그란 머리가 위에 있어. 머리를 쓰담쓰담!'],
 ];
 
 /** 맨 처음 설명 장면. skippable 이면 ▶ 가 처음부터 보인다. done() 은 ▶ 를 눌렀을 때 */

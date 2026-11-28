@@ -61,11 +61,12 @@ img { -webkit-user-drag: none; }
 @keyframes pop-in { from { scale: 0.2; } }
 
 /* 코코 방 */
-.room-sticker { position: absolute; width: 16cqh; height: 16cqh; transform: translate(-50%, -50%); touch-action: none; cursor: grab; z-index: 2; }
+.room-sticker { position: absolute; width: 11cqh; height: 11cqh; transform: translate(-50%, -50%); touch-action: none; cursor: grab; z-index: 2; }
 .room-sticker img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .room-sticker.drag { z-index: 8; filter: drop-shadow(0 2cqh 1cqh rgba(58, 42, 28, 0.35)); }
 .room-tray { position: absolute; left: 14cqh; right: 14cqh; bottom: 1.5cqh; min-height: 19cqh; display: flex; flex-wrap: wrap; justify-content: center; gap: 1cqh; padding: 1.5cqh; background: rgba(255, 255, 255, 0.88); border: 0.5cqh dashed var(--coral); border-radius: 4cqh; z-index: 3; }
-.room-tray .room-sticker { position: relative; transform: none; }
+/* 쟁반에서는 작게: 많이 돌아와도 방을 가리지 않게 */
+.room-tray .room-sticker { position: relative; transform: none; width: 12cqh; height: 12cqh; }
 /* 방은 화면 전체를 쓴다 (길쭉한 휴대폰에서도 양옆까지 놓을 수 있게) */
 .field.room { left: 0; width: 100%; transform: none; }
 /* 놓은 스티커는 쟁반 위에 보이게 */
@@ -81,6 +82,8 @@ img { -webkit-user-drag: none; }
 .panel .left { font-size: calc(3cqh * var(--ts, 1)); color: var(--soft); }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 2cqh; font-size: calc(3.2cqh * var(--ts, 1)); border-top: 0.25cqh solid #eee3cf; padding-top: 1.4cqh; }
 .row button, .panel .close { background: #f2e7d2; border-radius: 2.4cqh; padding: 1cqh 2.6cqh; font-size: calc(3cqh * var(--ts, 1)); white-space: nowrap; }
+.row .ctrls { display: flex; gap: 1cqh; }
+.row button.on { background: var(--leaf); color: #fff; }
 .row button.danger { background: var(--coral); color: #fff; }
 .row a.ig { background: #f2e7d2; color: var(--ink); text-decoration: none; border-radius: 2.4cqh; padding: 1cqh 2.6cqh; font-size: calc(3cqh * var(--ts, 1)); white-space: nowrap; }
 /* 인스타 아이콘 (한글 앱과 같은 직접 그린 단순 모양) */
