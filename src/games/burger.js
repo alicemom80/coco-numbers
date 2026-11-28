@@ -9,7 +9,7 @@ const GUEST_NAMES = {
   bear: '곰', penguin: '펭귄', monkey: '원숭이', dog: '강아지', cat: '고양이', koala: '코알라',
 };
 const NAMES = {
-  'bun-bottom': '아랫빵', 'bun-top': '윗빵', patty: '고기', cheese: '치즈', tomato: '토마토',
+  'bun-bottom': '빵', 'bun-top': '빵', patty: '고기', cheese: '치즈', tomato: '토마토',
   egg: '계란 후라이', onion: '양파', pickle: '피클', lettuce: '양상추', bacon: '베이컨',
 };
 /** 쌓을 때 다음 재료가 올라가는 높이 (cqh) */
