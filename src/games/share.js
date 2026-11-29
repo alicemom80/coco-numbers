@@ -15,7 +15,7 @@ export const shareGame = defineGame({
   rounds: () => shareRounds(),
   play(ctx, { total, friends, hasRemainder }) {
     const snack = pickOne(SHARE_SNACKS);
-    const { ask, question } = shareLines(snack, hasRemainder);
+    const { ask, question } = shareLines({ snack, total, friends: friends.length, hasRemainder });
     let done = false;
     let answering = false;
 

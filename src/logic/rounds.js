@@ -70,15 +70,15 @@ export function judgeShare({ total, plates, basket }) {
   return { ok, each, sad: fewer.length ? fewer : plates.map((_, i) => i) };
 }
 
-/** 5. 미로: 1→5 (5칸) → 1→9 (6칸) → 9→1 (7칸) */
+/** 5. 미로 5문제: 1→5 (5칸) 2개 → 1→9 (6칸) 2개 → 9→1 (7칸) 1개 */
 export function mazeRounds() {
   const up5 = range(1, 5);
   const up9 = range(1, 9);
   const down9 = [...up9].reverse();
   return [
-    ...Array.from({ length: 3 }, () => ({ size: 5, sequence: up5 })),
-    ...Array.from({ length: 3 }, () => ({ size: 6, sequence: up9 })),
-    ...Array.from({ length: 2 }, () => ({ size: 7, sequence: down9 })),
+    ...Array.from({ length: 2 }, () => ({ size: 5, sequence: up5 })),
+    ...Array.from({ length: 2 }, () => ({ size: 6, sequence: up9 })),
+    { size: 7, sequence: down9 },
   ];
 }
 

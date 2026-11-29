@@ -16,19 +16,21 @@ describe('대사', () => {
     expect(countPhrase(10, '마리')).toBe('열 마리');
   });
 
-  test('나눠주기는 간식 이름을 말한다', () => {
-    expect(shareLines('cupcake', false).ask).toBe('친구들에게 컵케이크를 똑같이 나눠 줘.');
-    expect(shareLines('donut', false).ask).toBe('친구들에게 도넛을 똑같이 나눠 줘.');
-    expect(shareLines('cookie', true).ask).toContain('쿠키를 똑같이');
-    expect(shareLines('cookie', true).ask).toContain('남는 건 바구니에');
-    expect(shareLines('lollipop', false).question).toBe('각각 친구들이 몇 개씩 받았지?');
+  test('나눠주기는 간식 이름·개수·친구 수를 말한다', () => {
+    const line = (snack, total, friends, rest = false) => shareLines({ snack, total, friends, hasRemainder: rest });
+    expect(line('lollipop', 10, 2).ask)
+      .toBe('사탕이 열 개 있어. 두 명의 친구들에게 각각 몇 개씩 나눠 주면 될까?');
+    expect(line('cupcake', 12, 3).ask)
+      .toBe('컵케이크가 열두 개 있어. 세 명의 친구들에게 각각 몇 개씩 나눠 주면 될까?');
+    expect(line('donut', 11, 3, true).ask).toContain('도넛이 열한 개 있어.');
+    expect(line('cookie', 7, 3, true).ask).toContain('남는 건 바구니에');
+    expect(line('lollipop', 10, 2).question).toBe('각각 친구들이 몇 개씩 받았지?');
   });
 
   test('거꾸로 미로의 안내', () => {
     const lines = mazeRounds().map((r) => mazeLine(r.sequence));
     expect(lines[0]).toBe('일부터 순서대로 숫자를 모아 봐!');
-    expect(lines[6]).toBe('구부터 거꾸로 숫자를 모아 봐!');
-    expect(lines[7]).toBe('구부터 거꾸로 숫자를 모아 봐!');
+    expect(lines[4]).toBe('구부터 거꾸로 숫자를 모아 봐!');
   });
 });
 

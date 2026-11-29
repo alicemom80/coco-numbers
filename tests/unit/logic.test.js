@@ -168,10 +168,10 @@ describe('똑같이 나누기', () => {
 describe('미로', () => {
   test('문제 구성: 크기와 숫자 순서', () => {
     const r = mazeRounds();
-    expect(r.map((q) => q.size)).toEqual([5, 5, 5, 6, 6, 6, 7, 7]);
+    expect(r.map((q) => q.size)).toEqual([5, 5, 6, 6, 7]);
     expect(r[0].sequence).toEqual([1, 2, 3, 4, 5]);
-    expect(r[3].sequence).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect(r[6].sequence).toEqual([9, 8, 7, 6, 5, 4, 3, 2, 1]);
+    expect(r[2].sequence).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(r[4].sequence).toEqual([9, 8, 7, 6, 5, 4, 3, 2, 1]);
   });
 
   /** 출발에서 도착까지의 길 (칸 번호 목록) */
