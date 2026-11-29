@@ -4,7 +4,7 @@ import { MOUTHS, mouthPoint } from '../../src/logic/mouth.js';
 import { createIdleWatch } from '../../src/logic/idle.js';
 import { GUESTS, mazeRounds } from '../../src/logic/rounds.js';
 import {
-  MINUTE, LIMIT_CHOICES, timeState, tickChange, moreTimeChange, unlockChange, remainingMs,
+  MINUTE, LIMIT_CHOICES, timeState, tickChange, moreTimeChange, unlockChange, remainingMs, testLimitChange,
 } from '../../src/app/playtime.js';
 import { sanitize } from '../../src/storage/progress.js';
 
@@ -84,10 +84,16 @@ describe('놀이 시간 제한', () => {
   const base = { limitMin: 15, day: '2026-11-28', usedMs: 0, bonusMs: 0 };
 
   test('고를 수 있는 시간과 기본값', () => {
-    expect(LIMIT_CHOICES).toEqual([15, 20, 30]);
+    expect(LIMIT_CHOICES).toEqual([15, 1]);
     expect(sanitize({}).limitMin).toBe(15);
-    expect(sanitize({ limitMin: 20 }).limitMin).toBe(20);
+    expect(sanitize({ limitMin: 1 }).limitMin).toBe(1);
+    expect(sanitize({ limitMin: 20 }).limitMin).toBe(15); // 예전에 고른 20·30분은 기본값으로
     expect(sanitize({ limitMin: 999 }).limitMin).toBe(15);
+  });
+
+  test('1분 시험용은 처음부터 다시 잰다', () => {
+    const p = { ...base, usedMs: 10 * MINUTE, bonusMs: MINUTE };
+    expect(remainingMs({ ...p, ...testLimitChange() })).toBe(MINUTE);
   });
 
   test('1분 전 알림, 다 쓰면 끝', () => {

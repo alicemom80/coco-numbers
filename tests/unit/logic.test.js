@@ -312,7 +312,7 @@ describe('저장 기록', () => {
     const store = createProgressStore(memory());
     const progress = {
       items: [{ id: 1, key: 'ball', x: 0.7, y: 0.5 }], done: { number: true },
-      limitMin: 20, day: '2026-11-28', usedMs: 1000, bonusMs: 0, room: 2,
+      limitMin: 1, day: '2026-11-28', usedMs: 1000, bonusMs: 0, room: 2,
     };
     expect(store.save(progress)).toBe(true);
     expect(store.load('2026-11-28')).toEqual(progress);

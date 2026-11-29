@@ -1,8 +1,11 @@
 // 부모님 메뉴 (설정 버튼을 1초 누르면 열림): 진행 기록 지우기(두 번 눌러야 지워진다), 만든 사람 인스타그램.
 import { h } from '@공통/widgets/dom.js';
-import { remainingMs, moreTimeChange, MINUTE, MORE_MINUTES, LIMIT_CHOICES } from '../app/playtime.js';
+import {
+  remainingMs, moreTimeChange, testLimitChange, MINUTE, MORE_MINUTES, DEFAULT_LIMIT_MIN, TEST_LIMIT_MIN,
+} from '../app/playtime.js';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/alicemom80/';
+const NOT_GAME = ['start', 'menu', 'reward', 'room', 'lock']; // 이 밖의 화면은 놀이 중
 
 export function createParentMenu(stage, app) {
   let modal = null;
@@ -20,8 +23,21 @@ export function createParentMenu(stage, app) {
     render();
   }
 
+  /** 시간 제한 버튼: 지금 고른 시간이면 켜진 모양 */
+  const limitButton = (min, label, onclick) => h('button', {
+    class: app.progress.limitMin === min ? 'on' : '',
+    'aria-pressed': String(app.progress.limitMin === min),
+    onclick,
+  }, label);
+
+  function leaveGame() {
+    close();
+    app.go('menu');
+  }
+
   function render() {
     const p = app.progress;
+    const inGame = !NOT_GAME.includes(app.current.name);
     const left = Math.ceil(remainingMs(p) / MINUTE);
     const reset = h(
       'button',
@@ -50,11 +66,12 @@ export function createParentMenu(stage, app) {
         h('button', { onclick: () => apply((q) => moreTimeChange(q, MORE_MINUTES), `${MORE_MINUTES}분 더 놀 수 있어요`) },
           `${MORE_MINUTES}분 더 놀기`)),
       h('div', { class: 'row' }, h('span', {}, '시간 제한'),
-        h('div', { class: 'ctrls' }, LIMIT_CHOICES.map((min) => h('button', {
-          class: p.limitMin === min ? 'on' : '',
-          'aria-pressed': String(p.limitMin === min),
-          onclick: () => apply({ limitMin: min }),
-        }, `${min}분`)))),
+        h('div', { class: 'ctrls' },
+          limitButton(DEFAULT_LIMIT_MIN, `${DEFAULT_LIMIT_MIN}분`, () => apply({ limitMin: DEFAULT_LIMIT_MIN })),
+          limitButton(TEST_LIMIT_MIN, `${TEST_LIMIT_MIN}분 (시험용)`,
+            () => apply(testLimitChange, `${TEST_LIMIT_MIN}분 뒤에 잠겨요 (시험용)`)))),
+      inGame ? h('div', { class: 'row' }, h('span', {}, '놀이 그만하고 나가기'),
+        h('button', { onclick: leaveGame }, '놀이 고르기로')) : null,
       h('div', { class: 'row' }, h('span', {}, '진행 기록 지우기'), reset),
       h('div', { class: 'row' }, h('span', {}, '만든 사람 소식'),
         h('a', { class: 'ig', href: INSTAGRAM_URL, target: '_blank', rel: 'noopener noreferrer' },

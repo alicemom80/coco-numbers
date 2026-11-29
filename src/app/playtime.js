@@ -3,8 +3,9 @@
 import { pickOne } from '@공통/games/logic.js';
 
 export const MINUTE = 60_000;
-export const LIMIT_CHOICES = Object.freeze([15, 20, 30]); // 부모 메뉴에서 고르는 시간(분)
 export const DEFAULT_LIMIT_MIN = 15;
+export const TEST_LIMIT_MIN = 1; // 부모 메뉴 "1분 (시험용)"
+export const LIMIT_CHOICES = Object.freeze([DEFAULT_LIMIT_MIN, TEST_LIMIT_MIN]); // 부모 메뉴에서 고르는 시간(분)
 export const MORE_MINUTES = 15;
 export const WARN_BEFORE_MS = MINUTE; // 끝나기 1분 전에 알림
 const TICK_MS = 1000;
@@ -54,6 +55,8 @@ export const moreTimeChange = (p, minutes) => ({
 });
 /** 잠금 해제: 지금부터 정한 시간(limitMin)만큼 */
 export const unlockChange = (p) => moreTimeChange(p, p.limitMin);
+/** 부모 메뉴 "1분 (시험용)": 오늘 시간을 처음부터 1분만 */
+export const testLimitChange = () => ({ limitMin: TEST_LIMIT_MIN, usedMs: 0, bonusMs: 0 });
 
 /**
  * 1초마다 시간을 잰다.

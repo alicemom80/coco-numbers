@@ -79,7 +79,7 @@ img { -webkit-user-drag: none; }
 .modal { position: absolute; inset: 0; z-index: 30; background: rgba(30, 42, 74, 0.55); display: grid; place-items: center; }
 .panel { background: var(--card); border-radius: 3.5cqh; padding: 3.4cqh 4.4cqh; width: 80cqh; display: flex; flex-direction: column; gap: 1.6cqh; }
 .panel h3 { margin: 0; font-weight: 400; font-size: calc(4.6cqh * var(--ts, 1)); }
-.panel .left { font-size: calc(3cqh * var(--ts, 1)); color: var(--soft); }
+.panel .left { font-size: calc(3cqh * var(--ts, 1)); color: var(--soft); margin-bottom: 0.6cqh; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 2cqh; font-size: calc(3.2cqh * var(--ts, 1)); border-top: 0.25cqh solid #eee3cf; padding-top: 1.4cqh; }
 .row button, .panel .close { background: #f2e7d2; border-radius: 2.4cqh; padding: 1cqh 2.6cqh; font-size: calc(3cqh * var(--ts, 1)); white-space: nowrap; }
 .row .ctrls { display: flex; gap: 1cqh; }
@@ -90,7 +90,7 @@ img { -webkit-user-drag: none; }
 .igicon { display: inline-block; position: relative; width: 1.25em; height: 1.25em; margin-right: 0.35em; vertical-align: -0.28em; border-radius: 0.34em; background: radial-gradient(circle at 30% 107%, #fdf497 0, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
 .igicon::before { content: ''; position: absolute; inset: 0.2em; border: 0.09em solid #fff; border-radius: 0.3em; background: radial-gradient(circle at 78% 24%, #fff 0, #fff 0.07em, transparent 0.08em); }
 .igicon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0.32em; height: 0.32em; transform: translate(-50%, -50%); border: 0.09em solid #fff; border-radius: 50%; }
-.panel .close { align-self: center; padding: 1.2cqh 5cqh; }
+.panel .close { align-self: center; margin-top: 1cqh; border-radius: 3cqh; padding: 1.2cqh 5cqh; font-size: calc(3.2cqh * var(--ts, 1)); }
 .copyright-note { align-self: center; font-size: 2.2cqh; color: var(--soft); }
 
 @media (prefers-reduced-motion: reduce) {
