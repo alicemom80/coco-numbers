@@ -1,7 +1,7 @@
 // 부모님 메뉴 (설정 버튼을 1초 누르면 열림): 진행 기록 지우기(두 번 눌러야 지워진다), 만든 사람 인스타그램.
 import { h } from '@공통/widgets/dom.js';
 import {
-  remainingMs, moreTimeChange, testLimitChange, MINUTE, MORE_MINUTES, DEFAULT_LIMIT_MIN, TEST_LIMIT_MIN,
+  remainingMs, capReached, testMode, DAILY_MAX_MIN, moreTimeChange, testLimitChange, MINUTE, MORE_MINUTES, DEFAULT_LIMIT_MIN, TEST_LIMIT_MIN,
 } from '../app/playtime.js';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/alicemom80/';
@@ -63,13 +63,13 @@ export function createParentMenu(stage, app) {
       h('h3', {}, '부모님 메뉴'),
       h('div', { class: 'left' }, `오늘 남은 놀이 시간: 약 ${left}분 · 모은 스티커 ${p.items.length}장`),
       h('div', { class: 'row' }, h('span', {}, '놀이 시간'),
-        h('button', { onclick: () => apply((q) => moreTimeChange(q, MORE_MINUTES), `${MORE_MINUTES}분 더 놀 수 있어요`) },
+        h('button', { onclick: () => capReached(app.progress) ? app.toast(`오늘은 최대 ${DAILY_MAX_MIN}분까지 놀 수 있어요`) : apply((q) => moreTimeChange(q, MORE_MINUTES), `${MORE_MINUTES}분 더 놀 수 있어요 (하루 최대 ${DAILY_MAX_MIN}분)`) },
           `${MORE_MINUTES}분 더 놀기`)),
       h('div', { class: 'row' }, h('span', {}, '시간 제한'),
         h('div', { class: 'ctrls' },
           limitButton(DEFAULT_LIMIT_MIN, `${DEFAULT_LIMIT_MIN}분`, () => apply({ limitMin: DEFAULT_LIMIT_MIN })),
-          limitButton(TEST_LIMIT_MIN, `${TEST_LIMIT_MIN}분 (시험용)`,
-            () => apply(testLimitChange, `${TEST_LIMIT_MIN}분 뒤에 잠겨요 (시험용)`)))),
+          testMode() ? limitButton(TEST_LIMIT_MIN, `${TEST_LIMIT_MIN}분 (시험용)`,
+            () => apply(testLimitChange, `${TEST_LIMIT_MIN}분 뒤에 잠겨요 (시험용)`)) : null)),
       inGame ? h('div', { class: 'row' }, h('span', {}, '놀이 그만하고 나가기'),
         h('button', { onclick: leaveGame }, '놀이 고르기로')) : null,
       h('div', { class: 'row' }, h('span', {}, '진행 기록 지우기'), reset),

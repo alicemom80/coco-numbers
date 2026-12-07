@@ -4,7 +4,7 @@ import { MOUTHS, mouthPoint } from '../../src/logic/mouth.js';
 import { createIdleWatch } from '../../src/logic/idle.js';
 import { GUESTS, mazeRounds } from '../../src/logic/rounds.js';
 import {
-  MINUTE, LIMIT_CHOICES, timeState, tickChange, moreTimeChange, unlockChange, remainingMs, testLimitChange,
+  MINUTE, LIMIT_CHOICES, timeState, tickChange, moreTimeChange, unlockChange, remainingMs, testLimitChange, limitMs, capReached, MORE_MINUTES,
 } from '../../src/app/playtime.js';
 import { sanitize } from '../../src/storage/progress.js';
 
@@ -108,11 +108,16 @@ describe('놀이 시간 제한', () => {
     expect(tickChange(p, 1000, '2026-11-29')).toEqual({ day: '2026-11-29', usedMs: 1000, bonusMs: 0 });
   });
 
-  test('더 놀기와 잠금 해제', () => {
+  test('더 놀기와 잠금 해제는 5분씩, 하루 30분까지만', () => {
     const over = { ...base, usedMs: 17 * MINUTE };
-    expect(remainingMs({ ...over, ...moreTimeChange(over, 15) })).toBe(15 * MINUTE);
+    expect(remainingMs({ ...over, ...moreTimeChange(over, MORE_MINUTES) })).toBe(5 * MINUTE);
     const over20 = { ...base, limitMin: 20, usedMs: 22 * MINUTE }; // 잠금은 시간을 다 쓴 뒤에만 풀린다
-    expect(remainingMs({ ...over20, ...unlockChange(over20) })).toBe(20 * MINUTE);
+    expect(remainingMs({ ...over20, ...unlockChange(over20) })).toBe(5 * MINUTE);
+    let p = { ...base };
+    for (let i = 0; i < 10; i += 1) { p = { ...p, usedMs: limitMs(p) }; p = { ...p, ...unlockChange(p) }; }
+    expect(limitMs(p)).toBe(30 * MINUTE);
+    expect(capReached(p)).toBe(true);
+    expect(unlockChange({ ...p, usedMs: 30 * MINUTE })).toEqual({});
   });
 });
 
