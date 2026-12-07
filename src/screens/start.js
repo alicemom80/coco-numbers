@@ -1,9 +1,9 @@
-// 시작 화면: 놀이터 배경, 가운데 코코, 제목, ▶ → 오프닝 영상 → 놀이 고르기
+// 시작 화면: 놀이터 배경, 가운데 코끼리, 제목, ▶ → 오프닝 영상 → 놀이 고르기
 import { h, art, roundButton } from '@공통/widgets/dom.js';
 import { playIntro, preloadIntro } from './intro.js';
 import { isInApp, openOutside } from '../openOutside.js';
 
-const GREETING = '코코의 숫자놀이터에 온 걸 환영해! 놀이를 골라 봐.';
+const GREETING = '코끼리의 숫자놀이터에 온 걸 환영해! 놀이를 골라 봐.';
 const GREETING_DELAY_MS = 800;
 
 /** 주소창 없는 전체 화면 (+ 지원하면 가로 고정). 막혀도 앱은 그대로 쓸 수 있다 */
@@ -40,8 +40,8 @@ export const startScreen = {
       });
     };
     root.append(
-      h('h1', { class: 'title' }, '코코의 숫자놀이터'),
-      art('character', 'koko-wave', { class: 'hero', alt: '코코' }),
+      h('h1', { class: 'title' }, '코끼리의 숫자놀이터'),
+      art('character', 'koko-wave', { class: 'hero', alt: '코끼리' }),
       roundButton('play', '시작', begin),
       h('div', { class: 'copyright', 'aria-hidden': 'true' }, '© 2026 alicemom80. All rights reserved.'),
     );

@@ -1,4 +1,4 @@
-/* 공통 화면: 막대, 시작, 오프닝, 놀이 고르기, 보상, 코코 방, 부모 메뉴. 크기는 무대 높이 기준(cqh). */
+/* 공통 화면: 막대, 시작, 오프닝, 놀이 고르기, 보상, 코끼리 방, 부모 메뉴. 크기는 무대 높이 기준(cqh). */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 button { font-family: var(--font); color: var(--ink); border: 0; background: none; padding: 0; cursor: pointer; }
@@ -60,7 +60,7 @@ img { -webkit-user-drag: none; }
 .screen.reward .rbtn { position: relative; }
 @keyframes pop-in { from { scale: 0.2; } }
 
-/* 코코 방 */
+/* 코끼리 방 */
 .room-sticker { position: absolute; width: 11cqh; height: 11cqh; transform: translate(-50%, -50%); touch-action: none; cursor: grab; z-index: 2; }
 .room-sticker img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .room-sticker.drag { z-index: 8; filter: drop-shadow(0 2cqh 1cqh rgba(58, 42, 28, 0.35)); }

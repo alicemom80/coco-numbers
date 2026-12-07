@@ -137,8 +137,8 @@ export function defineGame({ key, background, rounds, play, intro = null }) {
   };
 }
 
-/** 왼쪽 아래의 코코 */
-export const host = (name = 'koko-idle') => h('div', { class: 'host' }, art('character', name, { alt: '코코' }));
+/** 왼쪽 아래의 코끼리 */
+export const host = (name = 'koko-idle') => h('div', { class: 'host' }, art('character', name, { alt: '코끼리' }));
 
 export const bubble = (text = '') => h('div', { class: 'bubble', role: 'status' }, text);
 

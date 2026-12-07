@@ -1,4 +1,4 @@
-// 보상 스티커와 코코 방 배치. 화면과 상관없는 계산.
+// 보상 스티커와 코끼리 방 배치. 화면과 상관없는 계산.
 import { pickOne } from '@공통/games/logic.js';
 
 const make = (zone, list) => list.map(([key, name]) => Object.freeze({ key, name, zone }));

@@ -2,7 +2,7 @@
   "name": "coco-number-playground",
   "private": true,
   "version": "0.1.0",
-  "description": "코코의 숫자놀이터 — 만 3~7세 숫자놀이 웹앱",
+  "description": "코끼리의 숫자놀이터 — 만 3~7세 숫자놀이 웹앱",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -106,7 +106,7 @@ const router = createRouter({
   },
 });
 
-// 놀이 시간: 1초마다 재고, 1분 전에 알리고, 다 되면 하던 놀이를 마친 뒤(놀이 고르기·코코 방) 쉬는 화면으로
+// 놀이 시간: 1초마다 재고, 1분 전에 알리고, 다 되면 하던 놀이를 마친 뒤(놀이 고르기·코끼리 방) 쉬는 화면으로
 const LOCK_NOW = ['menu', 'room'];
 const CLOCK_PAUSED = ['start', 'lock'];
 const clock = createClock({

@@ -1,4 +1,4 @@
-// 5. 미로 탈출: 코코를 끌거나 화살표로 움직여 숫자를 순서대로 모으면 출구가 열린다.
+// 5. 미로 탈출: 코끼리를 끌거나 화살표로 움직여 숫자를 순서대로 모으면 출구가 열린다.
 import { h, art } from '@공통/widgets/dom.js';
 import { readNumber } from '../logic/numbers.js';
 import { mazeRounds } from '../logic/rounds.js';
@@ -48,7 +48,7 @@ export const mazeGame = defineGame({
     const items = new Map(level.numbers.map((n) =>
       [n.cell, h('div', { class: 'mz-num', style: at(n.cell) }, h('b', {}, String(n.value)))]));
     const gate = h('div', { class: 'mz-gate', style: at(level.exit) }, art('prop', 'gate', { alt: '출구' }));
-    const player = h('div', { class: 'mz-me', style: at(me) }, art('character', 'koko-idle', { alt: '코코' }));
+    const player = h('div', { class: 'mz-me', style: at(me) }, art('character', 'koko-idle', { alt: '코끼리' }));
     const board = h('div', { class: 'mz-board' }, drawPaths(level), [...items.values()], gate, player);
     const slots = h('div', { class: 'mz-slots' }, sequence.map(() => h('span', { class: 'slotbox' })));
     const line = mazeLine(sequence);

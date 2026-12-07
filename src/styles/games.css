@@ -1,4 +1,4 @@
-/* 게임 6개. 놀이판(.field)은 가로 160cqh × 세로 100cqh. 왼쪽 아래에 코코, 아래에 카드. */
+/* 게임 6개. 놀이판(.field)은 가로 160cqh × 세로 100cqh. 왼쪽 아래에 코끼리, 아래에 카드. */
 .host { position: absolute; left: 1cqh; bottom: 2cqh; width: 28cqh; height: 30cqh; z-index: 4; }
 .host img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; pointer-events: none; }
 .bubble { position: absolute; left: 2cqh; bottom: 33cqh; max-width: 30cqh; background: rgba(255, 255, 255, 0.94); border: 0.5cqh solid var(--ink); border-radius: 3cqh; padding: 1cqh 2cqh; font-size: calc(3.4cqh * var(--ts, 1)); line-height: 1.3; text-align: center; word-break: keep-all; z-index: 5; pointer-events: none; }

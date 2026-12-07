@@ -1,7 +1,7 @@
 {
-  "name": "코코의 숫자놀이터",
-  "short_name": "코코 숫자놀이터",
-  "description": "만 3~7세 아이가 코코와 함께 숫자를 익히는 놀이",
+  "name": "코끼리의 숫자놀이터",
+  "short_name": "코끼리 숫자놀이터",
+  "description": "만 3~7세 아이가 코끼리와 함께 숫자를 익히는 놀이",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

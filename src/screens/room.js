@@ -1,4 +1,4 @@
-// 코코 방: 새 스티커는 아래 쟁반에서 끌어다 원하는 곳에 놓고, 놓은 것도 다시 옮길 수 있다.
+// 코끼리 방: 새 스티커는 아래 쟁반에서 끌어다 원하는 곳에 놓고, 놓은 것도 다시 옮길 수 있다.
 import { h, art } from '@공통/widgets/dom.js';
 import { stickerOf, placeItem } from '../logic/collection.js';
 import { enableDrag, pointIn, bubble } from '../games/kit.js';
@@ -6,7 +6,7 @@ import { stopVoice } from '../audio/voice.js';
 
 const GUIDE = Object.freeze({
   empty: '놀이를 끝내면 스티커를 받을 수 있어.',
-  tidy: '코코의 방 정리해줘.',
+  tidy: '코끼리의 방 정리해줘.',
 });
 
 export const roomScreen = {

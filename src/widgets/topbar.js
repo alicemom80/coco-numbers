@@ -1,4 +1,4 @@
-// 위쪽 막대: 왼쪽 설정(1초 꾹)과 그 아래 다시 듣기, 가운데 문제 점, 오른쪽 별표(코코 방). 뒤로 가기는 오른쪽 아래
+// 위쪽 막대: 왼쪽 설정(1초 꾹)과 그 아래 다시 듣기, 가운데 문제 점, 오른쪽 별표(코끼리 방). 뒤로 가기는 오른쪽 아래
 import { h, art } from '@공통/widgets/dom.js';
 import { holdable, consumeHeld, PARENT_HOLD_MS } from './hold.js';
 
@@ -40,7 +40,7 @@ export function createTopbar(el, app) {
   const count = h('b', {}, '0');
   const star = h(
     'button',
-    { class: 'starbtn press', 'aria-label': '코코 방', onclick: () => { app.sfx.pop(); app.openRoom(); } },
+    { class: 'starbtn press', 'aria-label': '코끼리 방', onclick: () => { app.sfx.pop(); app.openRoom(); } },
     art('icon', 'star', { class: 'ico' }),
     count,
   );

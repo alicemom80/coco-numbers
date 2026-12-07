@@ -3,7 +3,7 @@ import { stickerOf } from '../logic/collection.js';
 import { DEFAULT_LIMIT_MIN, LIMIT_CHOICES, localDay } from '../app/playtime.js';
 
 export const STORAGE_KEY = 'coco-number-playground';
-const ROOM_VERSION = 2; // 코코 방 배경이 바뀌면 올린다: 놓은 스티커가 쟁반으로 돌아온다
+const ROOM_VERSION = 2; // 코끼리 방 배경이 바뀌면 올린다: 놓은 스티커가 쟁반으로 돌아온다
 
 const empty = () => ({
   items: [], done: {}, limitMin: DEFAULT_LIMIT_MIN, day: '', usedMs: 0, bonusMs: 0, room: ROOM_VERSION,

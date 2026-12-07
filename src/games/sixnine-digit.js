@@ -45,7 +45,7 @@ export function digitArt(digit, { ring = false, className = '' } = {}) {
 
 const HINT_MS = 2400;
 
-/** 틀렸을 때: 코코의 질문과 함께 숫자의 동그란 부분이 반짝이고 아이 그림이 겹쳐 보인다 */
+/** 틀렸을 때: 코끼리의 질문과 함께 숫자의 동그란 부분이 반짝이고 아이 그림이 겹쳐 보인다 */
 export async function hint(ctx, digit) {
   ctx.field.querySelector('.sn-hint')?.remove();
   const card = h('div', { class: `sn-hint d${digit}` },

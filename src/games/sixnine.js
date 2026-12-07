@@ -15,7 +15,7 @@ const TRACE_RADIUS = 15; // 숫자 그림(100×140) 기준
 const PARTY_MS = 1200;
 const FLY_AWAY_MS = 1000;
 
-/** 말풍선·코코를 놓고, 다시 듣기를 건다. 끝난(lock) 뒤에는 다시 듣기를 막는다 */
+/** 말풍선·코끼리를 놓고, 다시 듣기를 건다. 끝난(lock) 뒤에는 다시 듣기를 막는다 */
 function stage(ctx, line, pieces) {
   let locked = false;
   const talk = bubble(line);

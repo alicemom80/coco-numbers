@@ -1,4 +1,4 @@
-// 쉬는 화면: 놀이 시간이 다 되면. 잠든 코코 + 화면 밖 미션. 부모님이 1초 누르면 다시 논다. (한글 앱과 같은 모양)
+// 쉬는 화면: 놀이 시간이 다 되면. 잠든 코끼리 + 화면 밖 미션. 부모님이 1초 누르면 다시 논다. (한글 앱과 같은 모양)
 import { h, art } from '@공통/widgets/dom.js';
 import { holdable, PARENT_HOLD_MS } from '../widgets/hold.js';
 import { pickMission, unlockChange, capReached, LOCK_TEXT, UNLOCK_TEXT } from '../app/playtime.js';
@@ -19,7 +19,7 @@ export const lockScreen = {
 
     root.append(
       h('div', { class: 'zzz', 'aria-hidden': 'true' }, 'Z z z'),
-      art('character', 'koko-sleepy', { class: 'sleepy', alt: '잠든 코코' }),
+      art('character', 'koko-sleepy', { class: 'sleepy', alt: '잠든 코끼리' }),
       h('p', {}, LOCK_TEXT),
       h('p', { class: 'mission' }, mission),
       ...(capReached(app.progress) ? [] : [hold]), // 하루 최대 시간을 다 쓰면 풀기 버튼이 없다

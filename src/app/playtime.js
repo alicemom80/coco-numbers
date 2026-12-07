@@ -13,7 +13,7 @@ const MAX_GAP_MS = 5000; // 기기가 잠들었다 깨어난 틈은 이만큼만
 const SAVE_EVERY_TICKS = 5;
 
 export const WARN_TEXT = '1분 남았어! 이번 놀이까지만 하자.';
-export const LOCK_TEXT = '코코가 졸려요. 내일 또 놀자!';
+export const LOCK_TEXT = '코끼리가 졸려요. 내일 또 놀자!';
 export const UNLOCK_TEXT = '다시 놀자!';
 
 // 쉬는 화면의 화면 밖 미션 (집에서 동물 흉내 내기)
